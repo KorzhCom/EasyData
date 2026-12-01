@@ -206,7 +206,7 @@ app.UseEndpoints(endpoints => {
             opts.Skip<Supplier>(); 
             
             //the following command will skip some properties in the Customer entity
-            opts.Skip<Customer>(c => Phone, c => PostCode, c => Fax);
+            opts.Skip<Customer>(c => c.Phone, c => c.PostCode, c => c.Fax);
 
             //here we define the procedure that customizes our metadata 
             //when it's loaded from a DbContext
