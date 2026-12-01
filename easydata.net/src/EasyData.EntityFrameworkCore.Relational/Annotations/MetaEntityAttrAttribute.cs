@@ -5,6 +5,11 @@ namespace EasyData.EntityFrameworkCore
     [AttributeUsage(AttributeTargets.Property)]
     public class MetaEntityAttrAttribute : Attribute
     {
+        public MetaEntityAttrAttribute(bool enabled = true)
+        {
+            Enabled = enabled;
+        }
+
         public bool Enabled { get; set; } = true;
 
         public DataType DataType { get; set; } = DataType.Unknown;
