@@ -21,7 +21,7 @@
     --ed-active: rgba(20,184,166,.13);
     --ed-accent: #14b8a6;
     --ed-accent-ink: #2dd4bf;
-    --ed-accent-fill: #0d9488;
+    --ed-accent-fill: #0f766e; /* darker than the accent: white text on it meets WCAG AA */
     --ed-on-accent: #fff;
     --ed-ring: rgba(45,212,191,.28);
     --ed-danger: #f87171;

@@ -314,6 +314,52 @@ With this format EasyData will show only digits (no grouping by thousands) and w
  public int Amount { get; set; }
 ```
 
+### Skins and density
+
+Since version 1.7.0, the grid, dialogs, forms and entity list can wear one of eight skins and come in two densities. Without either, they look as they always have.
+
+| Light | Dark |
+|-------|------|
+| `clarity` · `sage` (Editorial Sage) · `mint` (Soft Mint) · `slate-teal` · `hacker-press` | `slate-teal-night` · `espresso` · `hacker-press-night` |
+
+A skin is one more stylesheet, loaded after `easydata.css`, and an attribute on `<html>`:
+
+```html
+<html data-ed-skin="slate-teal">
+<head>
+    <link rel="stylesheet" href="https://cdn.korzh.com/ed/1.7.0/easydata.min.css" />
+    <link rel="stylesheet" href="https://cdn.korzh.com/ed/1.7.0/skins/easydata.skin.slate-teal.min.css" />
+```
+
+The Compact density - smaller rows, controls and padding - is a second attribute and works with every skin and with the default look:
+
+```html
+<html data-ed-skin="slate-teal" data-ed-density="compact">
+```
+
+The attributes go on `<html>` and not on a container, because dialogs and the date picker are added to the end of `<body>`.
+
+To switch at run time, call `applySkin`. It loads the new skin's stylesheet before switching, so nothing flashes, and every grid on the page measures its columns and rows again:
+
+```javascript
+easydata.ui.applySkin({
+    skin: 'espresso',                 // null for the default look; leave out to keep the current skin
+    density: 'compact',               // or 'comfortable'; leave out to keep the current one
+    baseUrl: 'https://cdn.korzh.com/ed/1.7.0/skins/'
+});
+
+easydata.ui.getSkin();                // { skin: 'espresso', density: 'compact' }
+easydata.ui.builtInSkins;             // [{ id, name, mode: 'light' | 'dark' }, ...]
+```
+
+`applySkin` saves nothing; keeping the user's choice is up to your page. The `ed-skin-changed` event fires on `document` after every change.
+
+**Fonts.** The skins name their fonts (Inter, DM Sans and Fraunces, Outfit, IBM Plex Mono and VT323) with system fallbacks, but do not load them. Add them to your page from Google Fonts or your own server.
+
+**Your own skin.** A skin only sets `--ed-*` CSS variables under `:root[data-ed-skin="<your-id>"]`: copy one of the files in `easydata.js/packs/ui/assets/css/skins/` and change the values.
+
+**The demo.** `samples/EasyDataBasicDemo.MVC.Net6` has a skin picker in its navbar. A skin there restyles the whole page: the library's skin file covers the EasyData widgets, and the demo's own `wwwroot/css/skins/<id>.css` the navbar, background, headings and fonts.
+
 ## FAQ
 
 __Q:__ **What versions of .NET and ASP.NET (Core) does EasyData support?**
