@@ -33,6 +33,15 @@
                             <a class="nav-link text-dark" asp-area="" asp-page="/Orders">Orders</a>
                         </li>
                     </ul>
+                    <div id="skinPicker" class="form-inline" hidden>
+                        <select id="skinSelect" class="form-control form-control-sm mr-2" aria-label="Skin">
+                            <option value="">Default look</option>
+                        </select>
+                        <select id="densitySelect" class="form-control form-control-sm" aria-label="Density">
+                            <option value="comfortable">Comfortable</option>
+                            <option value="compact">Compact</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -61,5 +70,37 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @RenderSection("Scripts", required: false)
+
+    <script>
+        // Skin and density picker: only on the pages that load easydata-all.js.
+        (function () {
+            var ed = window.easydata;
+            if (!ed || !ed.applySkin) return;
+            var skinSelect = document.getElementById('skinSelect');
+            var densitySelect = document.getElementById('densitySelect');
+            ed.builtInSkins.forEach(function (s) {
+                var o = document.createElement('option');
+                o.value = s.id;
+                o.textContent = s.name + ' (' + s.mode + ')';
+                skinSelect.appendChild(o);
+            });
+            function apply(change) {
+                return ed.applySkin(Object.assign({ baseUrl: '/css/skins', minified: false }, change)).then(function () {
+                    var state = ed.getSkin();
+                    skinSelect.value = state.skin || '';
+                    densitySelect.value = state.density;
+                    localStorage.setItem('ed-playground-skin', state.skin || '');
+                    localStorage.setItem('ed-playground-density', state.density);
+                });
+            }
+            skinSelect.addEventListener('change', function () { apply({ skin: skinSelect.value || null }); });
+            densitySelect.addEventListener('change', function () { apply({ density: densitySelect.value }); });
+            apply({
+                skin: localStorage.getItem('ed-playground-skin') || null,
+                density: localStorage.getItem('ed-playground-density') || 'comfortable'
+            });
+            document.getElementById('skinPicker').hidden = false;
+        })();
+    </script>
 </body>
 </html>

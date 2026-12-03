@@ -397,3 +397,4 @@ easydata.js/.npmrc
 /playground/EasyDataAspNetCoreTest01/eqdemo-sqlite.db
 /playground/EasyDataAspNetCoreTest01/eqdemo-sqlite.db-shm
 /playground/EasyDataAspNetCoreTest01/eqdemo-sqlite.db-wal
+/playground/EasyDataAspNetCoreTest01/wwwroot/css/skins
