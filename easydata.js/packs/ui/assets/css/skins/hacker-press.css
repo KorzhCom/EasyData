@@ -1,0 +1,90 @@
+/* EasyData skin: Hacker Press (light)
+ * Fonts: IBM Plex Mono (text), VT323 (titles). This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="hacker-press">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="hacker-press"] {
+    color-scheme: light;
+    --ed-font: 'IBM Plex Mono',ui-monospace,monospace;
+    --ed-font-head: VT323,'IBM Plex Mono',monospace;
+    --ed-h-w: 400;
+    --ed-surface: #ffffff;
+    --ed-surface-2: #f3f3ec;
+    --ed-head-bg: #111111;
+    --ed-input: #ffffff;
+    --ed-text: #111111;
+    --ed-muted: #555555;
+    --ed-border: #000000;
+    --ed-row-line: rgba(0,0,0,.12);
+    --ed-zebra: #fafaf6;
+    --ed-hover: #ebffeb;
+    --ed-active: #fff7a1;
+    --ed-accent: #00ff00;
+    --ed-accent-ink: #007a00;
+    --ed-accent-fill: #00ff00;
+    --ed-accent-border: #000000;
+    --ed-on-accent: #000000;
+    --ed-ring: rgba(0,200,0,.35);
+    --ed-danger: #d40000;
+    --ed-r: 0px;
+    --ed-r-sm: 0px;
+    --ed-r-lg: 0px;
+    --ed-r-xs: 0px;
+    --ed-r-btn: 0px;
+    --ed-r-page: 0px;
+    --ed-bw: 2px;
+    --ed-shadow: 4px 4px 0 #000;
+    --ed-shadow-sm: 3px 3px 0 #000;
+    --ed-shadow-hover: 4px 4px 0 #00c800;
+    --ed-shadow-lg: 8px 8px 0 #000;
+    --ed-btn-shadow: 2px 2px 0 #000;
+    --ed-overlay: rgba(0,0,0,.45);
+    --ed-ob: 0px;
+    --ed-head-ink: #00ff00;
+    --ed-head-tt: uppercase;
+    --ed-head-ls: .04em;
+    --ed-head-size: 11px;
+    --ed-row-h: 34px;
+}
+
+:root[data-ed-skin="hacker-press"] .keg-footer,
+:root[data-ed-skin="hacker-press"] .kdlg-footer {
+    background: #f3f3ec;
+}
+
+:root[data-ed-skin="hacker-press"] .keg-row-active {
+    box-shadow: inset 4px 0 0 #000;
+}
+
+:root[data-ed-skin="hacker-press"] .kdlg-header {
+    background: #000;
+    border-bottom: 2px solid #000;
+}
+
+:root[data-ed-skin="hacker-press"] .kdlg-header-title {
+    color: #00ff00;
+    font-size: 30px;
+    line-height: 1;
+}
+
+html:root[data-ed-skin="hacker-press"][data-ed-density="compact"] .kdlg-header-title {
+    font-size: 24px;
+}
+
+:root[data-ed-skin="hacker-press"] .kdlg-modal-close {
+    background: #00ff00;
+}
+
+:root[data-ed-skin="hacker-press"] .kdlg-modal-close::before,
+:root[data-ed-skin="hacker-press"] .kdlg-modal-close::after {
+    background: #000;
+}
+
+:root[data-ed-skin="hacker-press"] .kfrm-button:active {
+    transform: translate(2px,2px);
+    box-shadow: none;
+}
+
+:root[data-ed-skin="hacker-press"] .keg-header-btn-plus a {
+    border-color: #00ff00;
+}

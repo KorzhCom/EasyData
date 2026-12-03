@@ -1,0 +1,41 @@
+/* EasyData skin: Espresso (dark)
+ * Fonts: DM Sans (text), Fraunces (titles). This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="espresso">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="espresso"] {
+    color-scheme: dark;
+    --ed-font: 'DM Sans',system-ui,sans-serif;
+    --ed-font-head: Fraunces,Georgia,serif;
+    --ed-h-w: 600;
+    --ed-surface: #1e1814;
+    --ed-surface-2: #2a211b;
+    --ed-head-bg: #221b16;
+    --ed-input: #1a1411;
+    --ed-text: #f3e9df;
+    --ed-muted: #b3a291;
+    --ed-border: #3a2e25;
+    --ed-border-strong: #4c3d31;
+    --ed-row-line: #2a2119;
+    --ed-zebra: #1b1511;
+    --ed-hover: #2b2018;
+    --ed-active: rgba(240,145,90,.15);
+    --ed-accent: #f0915a;
+    --ed-on-accent: #1e1209;
+    --ed-ring: rgba(240,145,90,.28);
+    --ed-danger: #ff7a6b;
+    --ed-r: 8px;
+    --ed-r-sm: 6px;
+    --ed-r-lg: 12px;
+    --ed-r-xs: 4px;
+    --ed-bw: 1px;
+    --ed-shadow: 0 14px 34px -18px rgba(0,0,0,.7);
+    --ed-shadow-hover: 0 0 0 1px rgba(240,145,90,.45);
+    --ed-shadow-lg: 0 30px 80px rgba(0,0,0,.6);
+    --ed-overlay: rgba(10,6,4,.6);
+    --ed-icon-filter: invert(.85) sepia(.3);
+    --ed-head-tt: uppercase;
+    --ed-head-ls: .08em;
+    --ed-head-size: 10.5px;
+    --ed-row-h: 36px;
+}

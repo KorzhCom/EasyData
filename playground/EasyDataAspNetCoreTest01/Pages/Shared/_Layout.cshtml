@@ -8,31 +8,66 @@
           integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
           crossorigin="anonymous">
     @* <link rel="stylesheet" href="~/css/easydata.css" /> *@
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        // The skin picker's settings; the picker script at the end of the page uses the same ones.
+        window.edPlaygroundSkins = {
+            libraryBase: '@Url.Content("~/css/skins/")',     // easydata.skin.<id>.css: the EasyData widgets (copied there by the build)
+            pageBase: '@Url.Content("~/css/page-skins/")'    // <id>.css: this page's navbar, background, fonts and footer
+        };
+        // Apply the saved skin and density before anything is drawn, so the page never flashes the default look.
+        (function (cfg) {
+            var skin = '', density = '';
+            try {
+                skin = localStorage.getItem('ed-playground-skin') || '';
+                density = localStorage.getItem('ed-playground-density') || '';
+            } catch (e) { }
+            if (!/^[a-z0-9-]+$/.test(skin)) skin = '';
+            var root = document.documentElement;
+            if (density === 'compact') root.setAttribute('data-ed-density', 'compact');
+            if (skin) {
+                root.setAttribute('data-ed-skin', skin);
+                // the same hrefs applySkin() produces, so it can swap these links later
+                document.write(
+                    '<link rel="stylesheet" data-ed-skin-css="' + skin + '" href="' + cfg.libraryBase + 'easydata.skin.' + skin + '.css">' +
+                    '<link rel="stylesheet" data-ed-skin-css="' + skin + '" href="' + cfg.pageBase + skin + '.css">');
+            }
+        })(window.edPlaygroundSkins);
+    </script>
 
     @RenderSection("Styles", required: false)
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light demo-nav mb-3">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">EasyDataBasicDemo</a>
+                <a class="navbar-brand" asp-area="" asp-page="/Index"><i class="demo-logo" aria-hidden="true"></i>EasyDataBasicDemo</a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link demo-nav-link" asp-area="" asp-page="/Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/crud">EasyData</a>
+                            <a class="nav-link demo-nav-link" asp-area="" asp-page="/crud">EasyData</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Orders">Orders</a>
+                            <a class="nav-link demo-nav-link" asp-area="" asp-page="/Orders">Orders</a>
                         </li>
                     </ul>
+                    <div class="demo-skin-picker" id="skinPicker" hidden>
+                        <label for="skinSelect">Skin</label>
+                        <select id="skinSelect">
+                            <option value="">Default</option>
+                        </select>
+                        <div class="demo-density" role="group" aria-label="Density">
+                            <button type="button" data-density="comfortable">Comfortable</button>
+                            <button type="button" data-density="compact">Compact</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -43,7 +78,7 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer demo-footer">
         <div class="container">
             &copy; 2020 - EasyDataBasicDemo - <a asp-area="" asp-page="/Privacy">Privacy</a>
         </div>
@@ -61,5 +96,64 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @RenderSection("Scripts", required: false)
+
+    <script>
+        // The skin and density picker, on the pages that load easydata-all.js.
+        // A skin restyles both the EasyData widgets (easydata.skin.<id>.css) and this page
+        // (css/page-skins/<id>.css); applySkin() swaps both stylesheets together.
+        // The saved choice is applied in <head> on the next page.
+        (function () {
+            var ed = window.easydata, cfg = window.edPlaygroundSkins;
+            if (!ed || !ed.applySkin) return;
+            var picker = document.getElementById('skinPicker');
+            var select = document.getElementById('skinSelect');
+            var densityButtons = picker.querySelectorAll('[data-density]');
+
+            var groups = { light: 'Light', dark: 'Dark' };
+            Object.keys(groups).forEach(function (mode) {
+                var group = document.createElement('optgroup');
+                group.label = groups[mode];
+                ed.builtInSkins.filter(function (s) { return s.mode === mode; }).forEach(function (s) {
+                    var option = document.createElement('option');
+                    option.value = s.id;
+                    option.textContent = s.name;
+                    group.appendChild(option);
+                });
+                select.appendChild(group);
+            });
+
+            function show() {
+                var state = ed.getSkin();
+                select.value = state.skin || '';
+                if (select.value !== (state.skin || '')) select.value = '';   // an unknown saved skin
+                densityButtons.forEach(function (b) {
+                    b.setAttribute('aria-pressed', String(b.getAttribute('data-density') === state.density));
+                });
+            }
+
+            function apply(change) {
+                return ed.applySkin(Object.assign({
+                    baseUrl: cfg.libraryBase,
+                    minified: false,
+                    extraStylesheets: function (skin) { return [cfg.pageBase + skin + '.css']; }
+                }, change)).then(function () {
+                    var state = ed.getSkin();
+                    try {
+                        localStorage.setItem('ed-playground-skin', state.skin || '');
+                        localStorage.setItem('ed-playground-density', state.density);
+                    } catch (e) { }
+                    show();
+                });
+            }
+
+            select.addEventListener('change', function () { apply({ skin: select.value || null }); });
+            densityButtons.forEach(function (b) {
+                b.addEventListener('click', function () { apply({ density: b.getAttribute('data-density') }); });
+            });
+
+            show();
+            picker.hidden = false;
+        })();
+    </script>
 </body>
 </html>

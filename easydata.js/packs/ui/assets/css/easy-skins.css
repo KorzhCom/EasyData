@@ -1,0 +1,423 @@
+/* EasyData skins and density
+ *
+ * <html data-ed-skin="<id>">            turns a skin on (the skin's own file sets the --ed-* variables)
+ * <html data-ed-density="compact">      tighter rows, controls and padding; works with and without a skin
+ *
+ * Without either attribute nothing in this file applies, and the widgets look as they always have.
+ *
+ * Specificity, from weakest to strongest - keep it this way when adding rules:
+ *   :root                                                   the defaults (written inline as var() fallbacks)
+ *   :root[data-ed-skin="x"]                         (0,2,0)  a skin's variables
+ *   html:root[data-ed-density="compact"]...         (0,2,1)+ the Compact sizes, which beat a skin's own sizes
+ *   html:root[data-ed-skin="x"][data-ed-density="compact"]  a skin's own Compact tweaks (in the skin's file)
+ */
+
+/* ===== Compact density ===== */
+
+/* the default look, made tighter */
+html:root[data-ed-density="compact"] {
+    --ed-row-h: 22px;
+    --ed-head-h: 24px;
+    --ed-hcell-px: 4px;
+    --ed-cell-pl: 6px;
+    --ed-page-py: 2px;
+    --ed-page-px: 8px;
+    --ed-foot-fs: 13px;
+    --ed-ctl-h: 2.1em;
+    --ed-ctl-fs: .9em;
+    --ed-btn-px: .8em;
+    --ed-dlg-h-pad: 12px 16px;
+    --ed-dlg-b-pad: 12px 16px;
+    --ed-dlg-f-pad: 10px 16px;
+    --ed-dlg-title: 1.3em;
+    --ed-field-gap: 6px;
+    --ed-card-pad: .45rem 1rem;
+    --ed-desc-m: 24px auto;
+}
+
+/* a skin, made tighter: the same values for every skin */
+html:root[data-ed-density="compact"][data-ed-skin] {
+    --ed-row-h: 28px;
+    --ed-fs: 12.5px;
+    --ed-head-h: 30px;
+    --ed-head-size: 11px;
+    --ed-ctl-h: 30px;
+    --ed-ctl-fs: 13px;
+    --ed-btn-px: 12px;
+    --ed-cell-pl: 6px;
+    --ed-hcell-px: 4px;
+    --ed-page-h: 24px;
+    --ed-page-fs: 12px;
+    --ed-foot-fs: 12px;
+    --ed-foot-pad: 6px 10px;
+    --ed-card-gap: 8px;
+    --ed-card-pad: 10px 12px;
+    --ed-card-fs: 14px;
+    --ed-dlg-h-pad: 12px 16px;
+    --ed-dlg-b-pad: 12px 16px;
+    --ed-dlg-f-pad: 10px 16px;
+    --ed-dlg-title: 16px;
+    --ed-label-fs: 12px;
+    --ed-field-gap: 6px;
+    --ed-desc-m: 2px 0 12px;
+}
+
+/* ===== What every skin shares beyond its variables =====
+ * The defaults below are the skins' own (Comfortable) sizes. */
+
+:root[data-ed-skin] {
+    --ed-row-h: 36px;
+    --ed-fs: 13px;
+    --ed-head-h: 40px;
+    --ed-ctl-h: 38px;
+    --ed-ctl-fs: 14px;
+    --ed-btn-px: 16px;
+    --ed-page-h: 30px;
+    --ed-page-fs: 13px;
+    --ed-foot-fs: 13px;
+    --ed-dlg-h-pad: 18px 22px;
+    --ed-dlg-b-pad: 20px 22px;
+    --ed-dlg-f-pad: 14px 22px;
+    --ed-dlg-title: 19px;
+    --ed-desc-m: 6px 0 20px;
+    /* colours a skin may leave out: derived from its own palette, never the default look's
+       light-only values (a dark skin would otherwise get black header text) */
+    --ed-head-ink: var(--ed-muted);
+    --ed-focus-border: var(--ed-accent);
+    --ed-resize-line: var(--ed-border);
+}
+
+/* grid */
+:root[data-ed-skin] .keg-root {
+    border: var(--ed-bw, 1px) solid var(--ed-border);
+    border-radius: var(--ed-r);
+    background: var(--ed-surface);
+    box-shadow: var(--ed-shadow, none);
+    overflow: hidden;
+}
+
+:root[data-ed-skin] .keg-header {
+    border-bottom: var(--ed-bw, 1px) solid var(--ed-border);
+}
+
+:root[data-ed-skin] .keg-body-viewport:focus,
+:root[data-ed-skin] .keg-body-viewport:focus-within {
+    border-color: transparent;
+}
+
+:root[data-ed-skin] .keg-header-cell-resize:after {
+    background-color: var(--ed-row-line);
+}
+
+:root[data-ed-skin] .keg-row {
+    background-color: transparent;
+}
+
+:root[data-ed-skin] .keg-row-odd {
+    background-color: var(--ed-zebra, transparent);
+}
+
+:root[data-ed-skin] .keg-row-active {
+    box-shadow: inset 3px 0 0 var(--ed-accent);
+}
+
+:root[data-ed-skin] .keg-cell-value-align-right {
+    font-family: var(--ed-font-num, inherit);
+    font-variant-numeric: tabular-nums;
+}
+
+/* the "+" (add record) button: an accent square with a plus instead of the PNG sprite */
+:root[data-ed-skin] .keg-header-btn-plus a {
+    position: relative;
+    box-sizing: border-box;
+    background: var(--ed-accent-fill, var(--ed-accent)) !important;
+    border: var(--ed-bw, 1px) solid var(--ed-accent-border, transparent);
+    border-radius: var(--ed-r-xs, 6px);
+}
+
+:root[data-ed-skin] .keg-header-btn-plus a::before {
+    content: "+";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ed-on-accent);
+    font: 600 17px/1 var(--ed-font, sans-serif);
+}
+
+:root[data-ed-skin] .keg-header-btn-plus a:hover {
+    filter: brightness(1.08);
+}
+
+/* footer: pager, page size and record count on one bar */
+:root[data-ed-skin] .keg-footer {
+    margin-top: 0;
+    padding: var(--ed-foot-pad, 10px 14px);
+    background: var(--ed-head-bg);
+    border-top: var(--ed-bw, 1px) solid var(--ed-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--ed-muted);
+}
+
+:root[data-ed-skin] .keg-pagination-wrapper {
+    margin-left: 0;
+}
+
+:root[data-ed-skin] .keg-pagination {
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+:root[data-ed-skin] .keg-page-link {
+    margin-left: 0;
+    min-width: var(--ed-page-h);
+    height: var(--ed-page-h);
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: transparent;
+    border: var(--ed-bw, 1px) solid transparent;
+    border-radius: var(--ed-r-page, var(--ed-r-sm)) !important;
+    color: var(--ed-text);
+    font-family: var(--ed-font, inherit);
+}
+
+:root[data-ed-skin] .keg-page-link:hover,
+:root[data-ed-skin] .keg-page-link:focus {
+    background: var(--ed-hover);
+    color: var(--ed-text);
+    border-color: transparent;
+    border-bottom: var(--ed-bw, 1px) solid transparent !important;
+}
+
+:root[data-ed-skin] .keg-page-item.active > .keg-page-link,
+:root[data-ed-skin] .keg-page-item.active > .keg-page-link:hover {
+    background: var(--ed-accent-fill, var(--ed-accent));
+    color: var(--ed-on-accent);
+    border-color: var(--ed-accent-border, transparent);
+}
+
+:root[data-ed-skin] .keg-page-item.disabled > .keg-page-link,
+:root[data-ed-skin] .keg-page-item.disabled > .keg-page-link:hover {
+    background: transparent;
+    color: var(--ed-muted);
+    opacity: .5;
+    border-color: transparent;
+}
+
+:root[data-ed-skin] .keg-page-sizes {
+    align-items: center;
+}
+
+:root[data-ed-skin] .keg-page-sizes-label,
+:root[data-ed-skin] .keg-page-info {
+    padding: 0;
+}
+
+:root[data-ed-skin] .keg-page-sizes-select select {
+    height: var(--ed-page-h) !important;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: var(--ed-page-fs);
+}
+
+:root[data-ed-skin] .keg-page-info > span {
+    font-weight: 600;
+}
+
+/* dialogs */
+:root[data-ed-skin] .kdlg-modal-background {
+    backdrop-filter: blur(var(--ed-ob, 3px));
+}
+
+:root[data-ed-skin] .kdlg-modal-window {
+    background: var(--ed-surface);
+    color: var(--ed-text);
+    border: var(--ed-bw, 1px) solid var(--ed-border);
+    border-radius: var(--ed-r-lg);
+    box-shadow: var(--ed-shadow-lg, none);
+}
+
+:root[data-ed-skin] .kdlg-header,
+:root[data-ed-skin] .kdlg-body {
+    background: transparent;
+}
+
+:root[data-ed-skin] .kdlg-header {
+    border-bottom: 1px solid var(--ed-row-line);
+}
+
+:root[data-ed-skin] .kdlg-footer {
+    gap: 8px;
+    background: var(--ed-head-bg);
+    border-top: 1px solid var(--ed-row-line);
+}
+
+:root[data-ed-skin] .kdlg-footer .kfrm-button:not(:last-child) {
+    margin-right: 0;
+}
+
+:root[data-ed-skin] .kdlg-header-title {
+    letter-spacing: var(--ed-h-ls, -.01em);
+}
+
+:root[data-ed-skin] .kdlg-modal-close {
+    background-color: var(--ed-surface-2);
+}
+
+:root[data-ed-skin] .kdlg-modal-close::before,
+:root[data-ed-skin] .kdlg-modal-close::after {
+    background-color: var(--ed-muted);
+}
+
+:root[data-ed-skin] .kdlg-modal-close:hover,
+:root[data-ed-skin] .kdlg-modal-close:focus {
+    background-color: var(--ed-danger);
+}
+
+:root[data-ed-skin] .kdlg-modal-close:hover::before,
+:root[data-ed-skin] .kdlg-modal-close:hover::after,
+:root[data-ed-skin] .kdlg-modal-close:focus::before,
+:root[data-ed-skin] .kdlg-modal-close:focus::after {
+    background-color: #fff;
+}
+
+/* alerts: tinted from the skin's own colours, so they work on light and dark skins */
+:root[data-ed-skin] .kdlg-alert {
+    color: var(--ed-accent-ink, var(--ed-accent));
+    background-color: color-mix(in srgb, var(--ed-accent) 12%, var(--ed-surface));
+    border-radius: var(--ed-r-sm);
+}
+
+:root[data-ed-skin] .kdlg-alert.success {
+    color: var(--ed-success, #16a34a);
+    background-color: color-mix(in srgb, var(--ed-success, #16a34a) 12%, var(--ed-surface));
+}
+
+:root[data-ed-skin] .kdlg-alert.warning {
+    color: var(--ed-warning, #d97706);
+    background-color: color-mix(in srgb, var(--ed-warning, #d97706) 12%, var(--ed-surface));
+}
+
+:root[data-ed-skin] .kdlg-alert.error {
+    color: var(--ed-danger);
+    background-color: color-mix(in srgb, var(--ed-danger) 12%, var(--ed-surface));
+}
+
+/* forms */
+:root[data-ed-skin] .kfrm-form input:not([type='checkbox']),
+:root[data-ed-skin] .kfrm-select select,
+:root[data-ed-skin] .kfrm-form textarea,
+:root[data-ed-skin] .kfrm-button {
+    font-family: var(--ed-font, inherit);
+}
+
+:root[data-ed-skin] .kfrm-form input:not([type='checkbox']),
+:root[data-ed-skin] .kfrm-select select {
+    border-color: var(--ed-border);
+    box-shadow: none;
+}
+
+:root[data-ed-skin] .kfrm-form input::placeholder {
+    color: var(--ed-muted);
+}
+
+:root[data-ed-skin] .kfrm-form input:not([type='checkbox']):focus,
+:root[data-ed-skin] .kfrm-select select:focus {
+    border-color: var(--ed-accent);
+    box-shadow: 0 0 0 3px var(--ed-ring);
+}
+
+:root[data-ed-skin] .kfrm-form input:not([type='checkbox']):read-only {
+    color: var(--ed-muted);
+}
+
+:root[data-ed-skin] .kfrm-select:not(.is-multiple):not(.is-loading)::after {
+    border-color: var(--ed-muted);
+}
+
+:root[data-ed-skin] .kfrm-button {
+    font-weight: 600;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+:root[data-ed-skin] .kfrm-button:hover {
+    background-color: var(--ed-surface-2);
+}
+
+:root[data-ed-skin] .kfrm-button:focus:not(:active) {
+    box-shadow: 0 0 0 3px var(--ed-ring);
+}
+
+:root[data-ed-skin] .kfrm-button.is-info:hover {
+    background-color: var(--ed-accent-fill, var(--ed-accent));
+    filter: brightness(1.07);
+}
+
+:root[data-ed-skin] .kfrm-fields.is-horizontal {
+    gap: 8px;
+}
+
+:root[data-ed-skin] .kfrm-fields > label {
+    color: var(--ed-muted);
+    font-size: var(--ed-label-fs, 13px);
+    font-weight: 500;
+}
+
+:root[data-ed-skin] .kfrm-fields > label sup {
+    color: var(--ed-danger) !important;
+}
+
+/* date picker */
+:root[data-ed-skin] .kdtp {
+    color: var(--ed-text);
+    font-family: var(--ed-font, inherit);
+}
+
+:root[data-ed-skin] .kdtp-cal-nav-selectors select {
+    background-color: var(--ed-surface);
+}
+
+:root[data-ed-skin] .kdtp-cal-nav-selectors select option {
+    background-color: var(--ed-surface);
+    color: var(--ed-text);
+}
+
+:root[data-ed-skin] .kdtp-cal-day-current {
+    background-color: color-mix(in srgb, var(--ed-accent) 16%, var(--ed-surface));
+}
+
+:root[data-ed-skin] .kdtp-tp-time {
+    background-color: var(--ed-surface);
+}
+
+:root[data-ed-skin] .kdtp-button,
+:root[data-ed-skin] .kdtp-button-now {
+    font-family: var(--ed-font, inherit);
+}
+
+/* icons drawn as masks, so they take the skin's colour (the default look keeps its PNGs) */
+:root[data-ed-skin] .question-mark {
+    background: var(--ed-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 13.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm1.3-4.7c-.6.3-.6.5-.6.9v.3H9.2v-.4c0-1.2.5-1.8 1.3-2.2.6-.3.9-.6.9-1.2 0-.6-.5-1-1.3-1-.8 0-1.4.4-1.5 1.2H7.1c.1-1.7 1.3-2.8 3.1-2.8 1.8 0 3 1 3 2.5 0 1.2-.6 2-1.9 2.7Z'/%3E%3C/svg%3E") center / 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 13.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm1.3-4.7c-.6.3-.6.5-.6.9v.3H9.2v-.4c0-1.2.5-1.8 1.3-2.2.6-.3.9-.6.9-1.2 0-.6-.5-1-1.3-1-.8 0-1.4.4-1.5 1.2H7.1c.1-1.7 1.3-2.8 3.1-2.8 1.8 0 3 1 3 2.5 0 1.2-.6 2-1.9 2.7Z'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+/* labels beside their fields sit on the field's centre line */
+:root[data-ed-skin] .kfrm-fields.col-a-1 > label {
+    align-self: center;
+    padding: 0;
+}
+
+:root[data-ed-skin] .kdtp-tp-time {
+    flex: 0 0 auto;
+    padding: 0 6px;
+    white-space: nowrap;
+}

@@ -41,6 +41,7 @@ namespace EasyDataBasicDemo
             var connectionString = Configuration.GetConnectionString("EasyDataDb");
             services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlite(connectionString)
+                    .AddInterceptors(new SqliteInvariantDecimalInterceptor())   // EF Core 10 sorts decimals in the current culture
                 //options.UseSqlServer(connectionString)
                 );
 

@@ -2,9 +2,8 @@
 import { showTimeSpanPicker } from '@easydata/ui' 
 import * as crud from '@easydata/crud';
 
-window.addEventListener('load', () => {
-    console.log(showTimeSpanPicker)
-});
+// the skin picker in _Layout uses these
+export { applySkin, getSkin, builtInSkins } from '@easydata/ui';
 
 globalThis.showPicker = () => {
     showTimeSpanPicker({

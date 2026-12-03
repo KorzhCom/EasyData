@@ -1,0 +1,100 @@
+/* EasyData skin: Slate Teal Night (dark)
+ * Fonts: Inter. This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="slate-teal-night">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="slate-teal-night"] {
+    color-scheme: dark;
+    --ed-font: Inter,system-ui,sans-serif;
+    --ed-h-w: 700;
+    --ed-surface: #0f172a;
+    --ed-surface-2: #1e293b;
+    --ed-head-bg: #111b2f;
+    --ed-input: #0b1324;
+    --ed-text: #e2e8f0;
+    --ed-muted: #94a3b8;
+    --ed-border: #1e293b;
+    --ed-border-strong: #334155;
+    --ed-row-line: #172033;
+    --ed-zebra: transparent;
+    --ed-hover: rgba(20,184,166,.07);
+    --ed-active: rgba(20,184,166,.13);
+    --ed-accent: #14b8a6;
+    --ed-accent-ink: #2dd4bf;
+    --ed-accent-fill: #0f766e; /* darker than the accent: white text on it meets WCAG AA */
+    --ed-on-accent: #fff;
+    --ed-ring: rgba(45,212,191,.28);
+    --ed-danger: #f87171;
+    --ed-r: 16px;
+    --ed-r-sm: 8px;
+    --ed-r-lg: 16px;
+    --ed-r-xs: 6px;
+    --ed-bw: 1px;
+    --ed-shadow: 0 1px 2px rgba(0,0,0,.4);
+    --ed-shadow-hover: 0 0 0 1px rgba(45,212,191,.35),0 10px 24px -12px rgba(0,0,0,.7);
+    --ed-shadow-lg: 0 25px 60px -12px rgba(0,0,0,.75);
+    --ed-overlay: rgba(2,6,23,.6);
+    --ed-ob: 2px;
+    --ed-head-ink: #94a3b8;
+    --ed-head-tt: uppercase;
+    --ed-head-ls: .05em;
+    --ed-head-size: 11px;
+    --ed-icon-filter: invert(.85);
+    --ed-row-h: 38px;
+}
+
+:root[data-ed-skin="slate-teal-night"] .keg-header-row {
+    font-weight: 700;
+}
+
+:root[data-ed-skin="slate-teal-night"] .ed-entity-item:hover {
+    border-color: #2dd4bf;
+    background: #0f1c2e;
+}
+
+:root[data-ed-skin="slate-teal-night"] .kdlg-header {
+    background: linear-gradient(90deg,#115e59,#0f766e);
+    border-bottom: 0;
+    border-radius: 15px 15px 0 0;
+}
+
+:root[data-ed-skin="slate-teal-night"] .kdlg-header-title {
+    color: #fff;
+}
+
+:root[data-ed-skin="slate-teal-night"] .kdlg-modal-close {
+    background: rgba(255,255,255,.15);
+}
+
+:root[data-ed-skin="slate-teal-night"] .kdlg-modal-close::before,
+:root[data-ed-skin="slate-teal-night"] .kdlg-modal-close::after {
+    background: #fff;
+}
+
+:root[data-ed-skin="slate-teal-night"] .kfrm-button:not(.is-info):hover {
+    border-color: rgba(45,212,191,.5);
+    background: rgba(20,184,166,.08);
+}
+
+:root[data-ed-skin="slate-teal-night"] .keg-container ::-webkit-scrollbar,
+:root[data-ed-skin="slate-teal-night"] .kdlg-modal ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+:root[data-ed-skin="slate-teal-night"] .keg-container ::-webkit-scrollbar-track,
+:root[data-ed-skin="slate-teal-night"] .kdlg-modal ::-webkit-scrollbar-track {
+    background: #1e293b;
+    border-radius: 4px;
+}
+
+:root[data-ed-skin="slate-teal-night"] .keg-container ::-webkit-scrollbar-thumb,
+:root[data-ed-skin="slate-teal-night"] .kdlg-modal ::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+:root[data-ed-skin="slate-teal-night"] .keg-container ::-webkit-scrollbar-thumb:hover,
+:root[data-ed-skin="slate-teal-night"] .kdlg-modal ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}

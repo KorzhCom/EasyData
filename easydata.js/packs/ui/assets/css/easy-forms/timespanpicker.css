@@ -1,7 +1,7 @@
 :root {
-    --tsp-border-color: #e8e8e8;
-    --tsp-control-background: #ebebeb;
-    --tsp-control-text-color: #000000;
+    --tsp-border-color: var(--ed-row-line, #e8e8e8);
+    --tsp-control-background: var(--ed-surface-2, #ebebeb);
+    --tsp-control-text-color: var(--ed-text, #000000);
 }
 
 .tsp__container {

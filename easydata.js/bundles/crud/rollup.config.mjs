@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import noEmit from 'rollup-plugin-no-emit'
 import postcss from 'rollup-plugin-postcss'
 import autoprefixer from "autoprefixer"
+import skins from '../../packs/ui/assets/css/skins/skins.json' with { type: 'json' }
 import versionJson from '../../version.json' with { type: 'json' };
 import buble from '@rollup/plugin-buble'
 import cleanup from 'rollup-plugin-cleanup'
@@ -133,4 +134,26 @@ export default [
         },
         onwarn,
     },
+    // one file per skin: dist/skins/easydata.skin.<id>.css and .min.css
+    ...skins.flatMap(({ id }) => [false, true].map(minimize => ({
+        input: `../../packs/ui/dist/assets/css/skins/${id}.css`,
+        plugins: [
+            progress({ clearLine: true, }),
+            postcss({
+                extract: `easydata.skin.${id}${minimize ? ".min" : ""}.css`,
+                minimize,
+                sourceMap: false,
+                plugins: [
+                    autoprefixer(),
+                ]
+            }),
+            noEmit({
+                match(fileName) {
+                    return fileName.endsWith(".js")
+                }
+            }),
+        ],
+        output: { dir: "./dist/skins", entryFileNames: "[name].${minimize}.js", banner },
+        onwarn,
+    }))),
 ]

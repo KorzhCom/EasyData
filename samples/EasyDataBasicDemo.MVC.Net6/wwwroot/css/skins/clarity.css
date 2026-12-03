@@ -1,0 +1,20 @@
+/* The demo page in the Clarity skin (light).
+ * The EasyData widgets get theirs from the library's easydata.skin.clarity.css; this file styles
+ * the rest of the page: background, navbar, headings, links, footer, and loads the fonts. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root[data-ed-skin="clarity"] {
+    --demo-bg: #f7f7f8;
+    --demo-text: #18181b;
+    --demo-muted: #71717a;
+    --demo-line: #e4e4e7;
+    --demo-accent: #4f46e5;
+    --demo-on-accent: #fff;
+    --demo-link: #4f46e5;
+    --demo-font: Inter,system-ui,sans-serif;
+    --demo-nav-bg: #ffffff;
+    --demo-logo-radius: 7px;
+    --demo-control-bg: #ffffff;
+    --demo-control-radius: 7px;
+}
