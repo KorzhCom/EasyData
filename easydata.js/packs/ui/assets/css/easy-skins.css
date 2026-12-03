@@ -80,6 +80,11 @@ html:root[data-ed-density="compact"][data-ed-skin] {
     --ed-dlg-f-pad: 14px 22px;
     --ed-dlg-title: 19px;
     --ed-desc-m: 6px 0 20px;
+    /* colours a skin may leave out: derived from its own palette, never the default look's
+       light-only values (a dark skin would otherwise get black header text) */
+    --ed-head-ink: var(--ed-muted);
+    --ed-focus-border: var(--ed-accent);
+    --ed-resize-line: var(--ed-border);
 }
 
 /* grid */
