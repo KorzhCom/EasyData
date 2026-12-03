@@ -90,6 +90,46 @@ describe("skins: applySkin / getSkin", () => {
         expect(seen).toBeDeepEqual([{ skin: "mint", density: "comfortable" }, { skin: "mint", density: "compact" }]);
     });
 
+    it("keeps a skin that is still loading when the density changes meanwhile", async () => {
+        const added: HTMLLinkElement[] = [];
+        const observer = new MutationObserver(rs => rs.forEach(r => r.addedNodes.forEach(n => {
+            if ((n as Element).tagName === "LINK") added.push(n as HTMLLinkElement);
+        })));
+        observer.observe(document.head, { childList: true });
+
+        const first = applySkin({ skin: "hacker-press-night", baseUrl: "/s/" });
+        const second = applySkin({ density: "compact", baseUrl: "/s/" });
+        await new Promise(r => setTimeout(r, 0));
+        expect(root().hasAttribute("data-ed-skin")).toBe(false);   // nothing changes before the CSS is in
+        added.forEach(l => l.dispatchEvent(new (window as any).Event("load")));
+        await Promise.all([first, second]);
+        observer.disconnect();
+
+        expect(getSkin()).toBeDeepEqual({ skin: "hacker-press-night", density: "compact" });
+        expect(skinLinks().map(l => l.getAttribute("href"))).toBeDeepEqual(["/s/easydata.skin.hacker-press-night.min.css"]);
+    });
+
+    it("lets the newest skin win when an older one finishes loading last", async () => {
+        const added: HTMLLinkElement[] = [];
+        const observer = new MutationObserver(rs => rs.forEach(r => r.addedNodes.forEach(n => {
+            if ((n as Element).tagName === "LINK") added.push(n as HTMLLinkElement);
+        })));
+        observer.observe(document.head, { childList: true });
+
+        const first = applySkin({ skin: "mint", baseUrl: "/s/" });
+        const second = applySkin({ skin: "espresso", baseUrl: "/s/" });
+        await new Promise(r => setTimeout(r, 0));
+        added[1].dispatchEvent(new (window as any).Event("load"));   // espresso first
+        await second;
+        expect(getSkin().skin).toBe("espresso");
+        added[0].dispatchEvent(new (window as any).Event("load"));   // then mint, too late
+        await first;
+        observer.disconnect();
+
+        expect(getSkin().skin).toBe("espresso");
+        expect(skinLinks().map(l => l.getAttribute("href"))).toBeDeepEqual(["/s/easydata.skin.espresso.min.css"]);
+    });
+
     it("builds skin URLs with or without a trailing slash", () => {
         expect(getSkinUrl("https://cdn.korzh.com/ed/1.7.0/skins", "sage")).toBe("https://cdn.korzh.com/ed/1.7.0/skins/easydata.skin.sage.min.css");
         expect(getSkinUrl("/x/", "sage", false)).toBe("/x/easydata.skin.sage.css");

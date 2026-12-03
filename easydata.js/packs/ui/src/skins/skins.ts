@@ -63,14 +63,28 @@ export function getSkinUrl(baseUrl: string, skin: string, minified = true): stri
     return baseUrl.replace(/\/?$/, '/') + `easydata.skin.${skin}${minified ? '.min' : ''}.css`;
 }
 
+/** The skin and density asked for by the newest applySkin call that has not taken effect yet. */
+let requested: { skin: string | null, density: SkinDensity } | null = null;
+/** Counts applySkin calls; only the newest one changes the page. */
+let callSeq = 0;
+/** Settles when the newest applySkin call has taken effect. */
+let latestCall: Promise<void> = Promise.resolve();
+/** A managed link's load, and a way to settle it early when the link is removed before loading. */
+const linkLoads = new WeakMap<HTMLLinkElement, { promise: Promise<void>, settle: () => void }>();
+
 /** Switches the skin and/or the density. The new stylesheets are loaded before the attributes
  * change, so the page never shows a half-styled state. Resolves once the change is in effect
- * and the 'ed-skin-changed' event has been fired (grids re-measure themselves on it). */
+ * and the 'ed-skin-changed' event has been fired (grids re-measure themselves on it).
+ *
+ * Calls may overlap (a density change while a skin is still loading): each one starts from
+ * what the previous call asked for, only the newest one changes the page, and every pending
+ * call resolves once that newest one has taken effect. */
 export function applySkin(options: ApplySkinOptions): Promise<void> {
-    const root = document.documentElement;
-    const before = getSkin();
-    const skin = options.skin === undefined ? before.skin : (options.skin || null);
-    const density = options.density || before.density;
+    const base = requested || getSkin();
+    const skin = options.skin === undefined ? base.skin : (options.skin || null);
+    const density = options.density || base.density;
+    requested = { skin, density };
+    const call = ++callSeq;
 
     const manageLinks = options.baseUrl !== undefined || !!options.extraStylesheets;
     const hrefs: string[] = [];
@@ -79,35 +93,57 @@ export function applySkin(options: ApplySkinOptions): Promise<void> {
         if (options.extraStylesheets) hrefs.push(...options.extraStylesheets(skin));
     }
 
-    const oldLinks = Array.from(document.querySelectorAll<HTMLLinkElement>(`link[${LINK_ATTR}]`));
+    const currentLinks = Array.from(document.querySelectorAll<HTMLLinkElement>(`link[${LINK_ATTR}]`));
     const loads: Promise<void>[] = [];
     const newLinks: HTMLLinkElement[] = [];
     if (manageLinks) {
         for (const href of hrefs) {
-            const existing = oldLinks.find(l => l.getAttribute('href') === href);
-            if (existing) { newLinks.push(existing); continue; }
+            const existing = currentLinks.find(l => l.getAttribute('href') === href);
+            if (existing) {
+                // possibly added by an earlier call and still loading
+                const pending = linkLoads.get(existing);
+                if (pending) loads.push(pending.promise);
+                newLinks.push(existing);
+                continue;
+            }
             const link = document.createElement('link');
             link.rel = 'stylesheet';
             link.href = href;
             link.setAttribute(LINK_ATTR, skin);
-            loads.push(new Promise<void>(resolve => {
-                link.addEventListener('load', () => resolve());
-                link.addEventListener('error', () => resolve());   // show what we can rather than hang
-            }));
+            let settle: () => void = () => {};
+            const promise = new Promise<void>(resolve => { settle = resolve; });
+            link.addEventListener('load', () => settle());
+            link.addEventListener('error', () => settle());   // show what we can rather than hang
+            linkLoads.set(link, { promise, settle });
+            loads.push(promise);
             document.head.appendChild(link);
             newLinks.push(link);
         }
     }
 
-    return Promise.all(loads).then(() => {
+    const done: Promise<void> = Promise.all(loads).then(() => {
+        if (call !== callSeq) return latestCall;   // a newer call took over: settle with it
+        requested = null;
+
+        const root = document.documentElement;
+        const before = getSkin();
         if (skin) root.setAttribute(SKIN_ATTR, skin); else root.removeAttribute(SKIN_ATTR);
         if (density === 'compact') root.setAttribute(DENSITY_ATTR, 'compact'); else root.removeAttribute(DENSITY_ATTR);
         if (manageLinks) {
-            oldLinks.filter(l => newLinks.indexOf(l) < 0).forEach(l => l.parentNode && l.parentNode.removeChild(l));
+            // every managed link but this call's, including ones earlier calls added and never used
+            Array.from(document.querySelectorAll<HTMLLinkElement>(`link[${LINK_ATTR}]`))
+                .filter(l => newLinks.indexOf(l) < 0)
+                .forEach(l => {
+                    const pending = linkLoads.get(l);
+                    if (pending) pending.settle();
+                    l.parentNode && l.parentNode.removeChild(l);
+                });
         }
         if (skin !== before.skin || density !== before.density) {
             const view: any = document.defaultView || window;
             document.dispatchEvent(new view.CustomEvent(SKIN_CHANGED_EVENT, { detail: { skin, density } }));
         }
     });
+    latestCall = done;
+    return done;
 }
