@@ -1,0 +1,21 @@
+/* The demo page in the Soft Mint skin (light).
+ * The EasyData widgets get theirs from the library's easydata.skin.mint.css; this file styles
+ * the rest of the page: background, navbar, headings, links, footer, and loads the fonts. */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+:root[data-ed-skin="mint"] {
+    --demo-bg: #f1f7f4;
+    --demo-text: #11302a;
+    --demo-muted: #5d7a72;
+    --demo-line: #dcebe5;
+    --demo-accent: #0f9f74;
+    --demo-on-accent: #fff;
+    --demo-link: #0f9f74;
+    --demo-font: Outfit,system-ui,sans-serif;
+    --demo-h-w: 600;
+    --demo-nav-bg: #ffffff;
+    --demo-logo-radius: 12px;
+    --demo-control-bg: #ffffff;
+    --demo-control-radius: 12px;
+}
