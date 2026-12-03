@@ -1,4 +1,11 @@
-﻿<!DOCTYPE html>
+﻿@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnv
+@{
+    // A local build of easydata.js (copied here by the EasyData repo's bundle build) wins over the CDN.
+    var localEasyData = System.IO.File.Exists(System.IO.Path.Combine(HostEnv.WebRootPath, "lib", "easydata", "easydata.js"));
+    var easyDataBase = localEasyData ? Url.Content("~/lib/easydata/") : "https://cdn.korzh.com/ed/1.4.18/";
+    var min = localEasyData ? "" : ".min";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -7,19 +14,40 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
           integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
           crossorigin="anonymous">
-    <environment include="Development">
-        <link rel="stylesheet" href="~/lib/easydata/easydata.css" asp-append-version="true" />
-    </environment>
-    <environment exclude="Development">
-        <link rel="stylesheet" href="https://cdn.korzh.com/ed/1.4.18/easydata.min.css" />
-    </environment>
+    <link rel="stylesheet" href="@(easyDataBase)easydata@(min).css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        // The skin picker's settings; skins.js uses the same ones when the user switches.
+        window.edDemoSkins = {
+            libraryBase: '@(easyDataBase)skins/',     // easydata.skin.<id>.css: the EasyData widgets
+            demoBase: '@Url.Content("~/css/skins/")',  // <id>.css: this demo's own page (navbar, background, fonts)
+            minified: @(localEasyData ? "false" : "true")
+        };
+        // Apply the saved skin and density before anything is drawn, so the page never flashes the default look.
+        (function (cfg) {
+            var skin = '', density = '';
+            try {
+                skin = localStorage.getItem('ed-demo-skin') || '';
+                density = localStorage.getItem('ed-demo-density') || '';
+            } catch (e) { }
+            if (!/^[a-z0-9-]+$/.test(skin)) skin = '';
+            var root = document.documentElement;
+            if (density === 'compact') root.setAttribute('data-ed-density', 'compact');
+            if (skin) {
+                root.setAttribute('data-ed-skin', skin);
+                // the same hrefs applySkin() produces, so it can swap these links later
+                document.write(
+                    '<link rel="stylesheet" data-ed-skin-css="' + skin + '" href="' + cfg.libraryBase + 'easydata.skin.' + skin + (cfg.minified ? '.min' : '') + '.css">' +
+                    '<link rel="stylesheet" data-ed-skin-css="' + skin + '" href="' + cfg.demoBase + skin + '.css">');
+            }
+        })(window.edDemoSkins);
+    </script>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light demo-nav mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">EasyData Demo</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><i class="demo-logo" aria-hidden="true"></i>EasyData Demo</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -27,15 +55,25 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link demo-nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link demo-nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="EasyData">EasyData</a>
+                            <a class="nav-link demo-nav-link" asp-area="" asp-controller="EasyData">EasyData</a>
                         </li>
                     </ul>
+                    <div class="demo-skin-picker" id="skinPicker" hidden>
+                        <label for="skinSelect">Skin</label>
+                        <select id="skinSelect">
+                            <option value="">Default</option>
+                        </select>
+                        <div class="demo-density" role="group" aria-label="Density">
+                            <button type="button" data-density="comfortable">Comfortable</button>
+                            <button type="button" data-density="compact">Compact</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -46,7 +84,7 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer demo-footer">
         <div class="container">
             &copy; 2022 - EasyData Demo - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
@@ -60,12 +98,8 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
             integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
             crossorigin="anonymous"></script>
-    <environment include="Development">
-        <script src="~/lib/easydata/easydata.js" asp-append-version="true"></script>
-    </environment>
-    <environment exclude="Development">
-        <script src="https://cdn.korzh.com/ed/1.4.18/easydata.min.js"></script>
-    </environment>
+    <script src="@(easyDataBase)easydata@(min).js"></script>
+    <script src="~/js/skins.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

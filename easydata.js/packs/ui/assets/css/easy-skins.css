@@ -404,3 +404,15 @@ html:root[data-ed-density="compact"][data-ed-skin] {
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 13.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm1.3-4.7c-.6.3-.6.5-.6.9v.3H9.2v-.4c0-1.2.5-1.8 1.3-2.2.6-.3.9-.6.9-1.2 0-.6-.5-1-1.3-1-.8 0-1.4.4-1.5 1.2H7.1c.1-1.7 1.3-2.8 3.1-2.8 1.8 0 3 1 3 2.5 0 1.2-.6 2-1.9 2.7Z'/%3E%3C/svg%3E") center / 16px no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm0 13.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Zm1.3-4.7c-.6.3-.6.5-.6.9v.3H9.2v-.4c0-1.2.5-1.8 1.3-2.2.6-.3.9-.6.9-1.2 0-.6-.5-1-1.3-1-.8 0-1.4.4-1.5 1.2H7.1c.1-1.7 1.3-2.8 3.1-2.8 1.8 0 3 1 3 2.5 0 1.2-.6 2-1.9 2.7Z'/%3E%3C/svg%3E") center / 16px no-repeat;
 }
+
+/* labels beside their fields sit on the field's centre line */
+:root[data-ed-skin] .kfrm-fields.col-a-1 > label {
+    align-self: center;
+    padding: 0;
+}
+
+:root[data-ed-skin] .kdtp-tp-time {
+    flex: 0 0 auto;
+    padding: 0 6px;
+    white-space: nowrap;
+}
