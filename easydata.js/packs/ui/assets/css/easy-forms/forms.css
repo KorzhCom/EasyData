@@ -4,8 +4,8 @@
 }
 
 .kfrm-form fieldset {
-    border: 1px solid #dbdbdb;
-    border-radius: 6px;
+    border: var(--ed-bw, 1px) solid var(--ed-border, #dbdbdb);
+    border-radius: var(--ed-r, 6px);
     padding: 20px;
 }
 
@@ -54,7 +54,7 @@
 .kfrm-fields, .kfrm-fields.col-a {
     display: grid;
     grid-template-columns: auto;
-    grid-gap: 10px;
+    grid-gap: var(--ed-field-gap, 10px);
     grid-auto-rows: auto;
 }
 
