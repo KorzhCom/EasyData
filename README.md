@@ -364,7 +364,16 @@ easydata.ui.builtInSkins;             // [{ id, name, mode: 'light' | 'dark' }, 
 
 __Q:__ **What versions of .NET and ASP.NET (Core) does EasyData support?**
 
-__A:__ Currently, EasyData supports .NET Core 3.1 and .NET 6 and, obviously, all versions of ASP.NET Core and Entity Framework Core that can work with these versions of .NET (Core). It’s not a great deal to add support for previous versions of .NET Core or even .NET Framework 4.x. If you really need it, please create a [GitHub issue](https://github.com/KorzhCom/EasyData/issues) about that.
+__A:__ EasyData's packages target .NET Standard 2.0 and the .NET versions up to .NET 11:
+
+| Package | Targets |
+|---------|---------|
+| `EasyData.Core` | .NET Standard 2.0, .NET 6, 8, 10, 11 |
+| `EasyData.AspNetCore` | .NET Standard 2.0 (ASP.NET Core 2.x), .NET Core 3.1, .NET 5, 6, 8, 9, 10, 11 |
+| `EasyData.EntityFrameworkCore.Relational` | .NET Standard 2.0 and 2.1 (EF Core 2 and 3), .NET 5, 6, 8, 9, 10, 11 (the EF Core of the same version) |
+| `EasyData.Exporters.*` | .NET Standard 2.0 and 2.1 |
+
+So it works with any version of ASP.NET Core and Entity Framework Core from 2.0 to 11. If you need a target that isn't listed, please create a [GitHub issue](https://github.com/KorzhCom/EasyData/issues) about that.
 
 __Q:__ Is it possible to use EasyData API only without the UI?
 
