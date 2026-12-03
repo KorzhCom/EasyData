@@ -55,6 +55,15 @@ export default [
             commonjs(),
             postcss({
                 extract: false,
+                // A skin's stylesheet must come after easydata.css. The layout writes the saved
+                // skin's <link data-ed-skin-css> into <head> before this bundle runs, so the
+                // bundled CSS goes in front of it; without a skin it is appended as usual.
+                inject: cssVariableName => `(function (css) {
+                    if (typeof document === 'undefined') return;
+                    var style = document.createElement('style');
+                    style.appendChild(document.createTextNode(css));
+                    document.head.insertBefore(style, document.head.querySelector('link[data-ed-skin-css]'));
+                })(${cssVariableName});`,
                 minimize: true,
                 use: ['less'],
                 sourceMap: sourcemap,
