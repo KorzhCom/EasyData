@@ -5,10 +5,6 @@ import * as crud from '@easydata/crud';
 // the skin picker in _Layout uses these
 export { applySkin, getSkin, builtInSkins } from '@easydata/ui';
 
-window.addEventListener('load', () => {
-    console.log(showTimeSpanPicker)
-});
-
 globalThis.showPicker = () => {
     showTimeSpanPicker({
         title: "Select Period",
