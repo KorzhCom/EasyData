@@ -1,0 +1,38 @@
+/* EasyData skin: Soft Mint (light)
+ * Fonts: Outfit. This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="mint">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="mint"] {
+    color-scheme: light;
+    --ed-font: Outfit,system-ui,sans-serif;
+    --ed-surface: #ffffff;
+    --ed-surface-2: #edf6f2;
+    --ed-head-bg: #f7fbf9;
+    --ed-text: #11302a;
+    --ed-muted: #5d7a72;
+    --ed-border: #dcebe5;
+    --ed-border-strong: #bfd9ce;
+    --ed-row-line: #edf4f1;
+    --ed-zebra: #fafdfc;
+    --ed-hover: #eaf8f2;
+    --ed-active: #d6f3e8;
+    --ed-accent: #0f9f74;
+    --ed-on-accent: #fff;
+    --ed-ring: rgba(15,159,116,.2);
+    --ed-danger: #e5484d;
+    --ed-r: 16px;
+    --ed-r-sm: 12px;
+    --ed-r-lg: 24px;
+    --ed-r-btn: 999px;
+    --ed-r-page: 999px;
+    --ed-r-xs: 8px;
+    --ed-bw: 1px;
+    --ed-shadow: 0 10px 30px -14px rgba(16,80,60,.2);
+    --ed-shadow-hover: 0 16px 34px -14px rgba(16,80,60,.3);
+    --ed-shadow-lg: 0 30px 70px -20px rgba(16,80,60,.35);
+    --ed-overlay: rgba(17,48,42,.28);
+    --ed-ob: 6px;
+    --ed-row-h: 40px;
+    --ed-h-w: 600;
+}

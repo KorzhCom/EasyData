@@ -1,0 +1,39 @@
+/* EasyData skin: Editorial Sage (light)
+ * Fonts: DM Sans (text), Fraunces (titles). This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="sage">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="sage"] {
+    color-scheme: light;
+    --ed-font: 'DM Sans',system-ui,sans-serif;
+    --ed-font-head: Fraunces,Georgia,serif;
+    --ed-h-w: 600;
+    --ed-surface: #fffdf8;
+    --ed-surface-2: #f1ebe0;
+    --ed-head-bg: #f8f3ea;
+    --ed-text: #2a2420;
+    --ed-muted: #7a6e62;
+    --ed-border: #e0d5c4;
+    --ed-border-strong: #cbbca7;
+    --ed-row-line: #eee6d8;
+    --ed-zebra: #fcf9f3;
+    --ed-hover: #f5ede1;
+    --ed-active: #e4eee9;
+    --ed-accent: #2f5d50;
+    --ed-on-accent: #fff;
+    --ed-ring: rgba(47,93,80,.18);
+    --ed-danger: #a3361f;
+    --ed-r: 6px;
+    --ed-r-sm: 4px;
+    --ed-r-lg: 8px;
+    --ed-r-xs: 3px;
+    --ed-bw: 1px;
+    --ed-shadow: none;
+    --ed-shadow-hover: 0 8px 20px -12px rgba(60,40,20,.25);
+    --ed-shadow-lg: 0 24px 60px -16px rgba(60,40,20,.35);
+    --ed-overlay: rgba(42,36,32,.35);
+    --ed-head-tt: uppercase;
+    --ed-head-ls: .08em;
+    --ed-head-size: 10.5px;
+    --ed-row-h: 36px;
+}

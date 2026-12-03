@@ -1,0 +1,98 @@
+/* EasyData skin: Slate Teal (light)
+ * Fonts: Inter. This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="slate-teal">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="slate-teal"] {
+    color-scheme: light;
+    --ed-font: Inter,system-ui,sans-serif;
+    --ed-h-w: 700;
+    --ed-surface: #ffffff;
+    --ed-surface-2: #f1f5f9;
+    --ed-head-bg: #f8fafc;
+    --ed-input: #ffffff;
+    --ed-text: #1e293b;
+    --ed-muted: #64748b;
+    --ed-border: #e2e8f0;
+    --ed-border-strong: #cbd5e1;
+    --ed-row-line: #f1f5f9;
+    --ed-zebra: transparent;
+    --ed-hover: rgba(240,253,250,.65);
+    --ed-active: #f0fdfa;
+    --ed-accent: #0d9488;
+    --ed-accent-ink: #0f766e;
+    --ed-on-accent: #fff;
+    --ed-ring: rgba(13,148,136,.2);
+    --ed-danger: #dc2626;
+    --ed-r: 16px;
+    --ed-r-sm: 8px;
+    --ed-r-lg: 16px;
+    --ed-r-xs: 6px;
+    --ed-bw: 1px;
+    --ed-shadow: 0 1px 2px rgba(15,23,42,.05);
+    --ed-shadow-hover: 0 6px 16px -8px rgba(15,23,42,.18);
+    --ed-shadow-lg: 0 25px 50px -12px rgba(15,23,42,.4);
+    --ed-overlay: rgba(15,23,42,.45);
+    --ed-ob: 2px;
+    --ed-head-ink: #475569;
+    --ed-head-tt: uppercase;
+    --ed-head-ls: .05em;
+    --ed-head-size: 11px;
+    --ed-row-h: 38px;
+}
+
+:root[data-ed-skin="slate-teal"] .keg-header-row {
+    font-weight: 700;
+}
+
+:root[data-ed-skin="slate-teal"] .ed-entity-item:hover {
+    border-color: #5eead4;
+    background: #fbfefd;
+}
+
+:root[data-ed-skin="slate-teal"] .kdlg-header {
+    background: linear-gradient(90deg,#0f172a,#1e293b);
+    border-bottom: 0;
+    border-radius: 15px 15px 0 0;
+}
+
+:root[data-ed-skin="slate-teal"] .kdlg-header-title {
+    color: #fff;
+}
+
+:root[data-ed-skin="slate-teal"] .kdlg-modal-close {
+    background: rgba(255,255,255,.15);
+}
+
+:root[data-ed-skin="slate-teal"] .kdlg-modal-close::before,
+:root[data-ed-skin="slate-teal"] .kdlg-modal-close::after {
+    background: #fff;
+}
+
+:root[data-ed-skin="slate-teal"] .kfrm-button:not(.is-info):hover {
+    border-color: #5eead4;
+    background: #f0fdfa;
+}
+
+:root[data-ed-skin="slate-teal"] .keg-container ::-webkit-scrollbar,
+:root[data-ed-skin="slate-teal"] .kdlg-modal ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+:root[data-ed-skin="slate-teal"] .keg-container ::-webkit-scrollbar-track,
+:root[data-ed-skin="slate-teal"] .kdlg-modal ::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+:root[data-ed-skin="slate-teal"] .keg-container ::-webkit-scrollbar-thumb,
+:root[data-ed-skin="slate-teal"] .kdlg-modal ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 4px;
+}
+
+:root[data-ed-skin="slate-teal"] .keg-container ::-webkit-scrollbar-thumb:hover,
+:root[data-ed-skin="slate-teal"] .kdlg-modal ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
