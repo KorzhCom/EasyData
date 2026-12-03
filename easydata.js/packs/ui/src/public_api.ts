@@ -35,3 +35,6 @@ const dialogs = new DefaultDialogService();
 export { dialogs };
 
 export * from './timespanpicker/index'
+
+// skins and density
+export * from './skins/skins'

@@ -9,6 +9,7 @@ import typescript from '@rollup/plugin-typescript'
 import noEmit from 'rollup-plugin-no-emit'
 import * as path from "path";
 import { fileURLToPath } from 'url';
+import skins from './assets/css/skins/skins.json' with { type: 'json' };
 import pkg from './package.json' with { type: 'json' };
 
 const __filename = fileURLToPath(import.meta.url);
@@ -146,5 +147,28 @@ export default [
         ],
         output: cssOutput,
         onwarn,
-    }
+    },
+    // skins: easy-skins.css (density + what all skins share) and one file per skin
+    ...["easy-skins", ...skins.map(({ id }) => "skins/" + id)].map(name => ({
+        input: `./assets/css/${name}.css`,
+        cache,
+        plugins: [
+            progress({ clearLine: true, }),
+            postcss({
+                extract: `${name}.css`,
+                minimize: false,
+                sourceMap: false,
+                plugins: [
+                    autoprefixer(),
+                ]
+            }),
+            noEmit({
+                match(fileName) {
+                    return fileName.endsWith(".js")
+                }
+            }),
+        ],
+        output: { dir: "./dist/assets/css", entryFileNames: "[name].js" },
+        onwarn,
+    })),
 ];

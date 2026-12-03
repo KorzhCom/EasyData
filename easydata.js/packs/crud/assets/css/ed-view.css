@@ -105,3 +105,88 @@
     width: 16px;
     height: 16px;
 }
+
+/* ===== Skins (<html data-ed-skin="...">): see @easydata/ui's easy-skins.css ===== */
+
+:root[data-ed-skin] .ed-menu-description {
+    color: var(--ed-muted);
+    font-size: 16px;
+    text-align: left;
+}
+
+:root[data-ed-skin] .ed-entity-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: var(--ed-card-gap, 12px);
+}
+
+:root[data-ed-skin] .ed-entity-item {
+    margin: 0;
+    padding: var(--ed-card-pad, 16px 18px);
+    background: var(--ed-surface);
+    color: var(--ed-text);
+    border: var(--ed-bw, 1px) solid var(--ed-border);
+    border-radius: var(--ed-r);
+    box-shadow: var(--ed-shadow-sm, none);
+    font-size: var(--ed-card-fs, 15px);
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+
+:root[data-ed-skin] .ed-entity-item:hover {
+    background: var(--ed-surface);
+    color: var(--ed-text);
+    border-color: var(--ed-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--ed-shadow-hover, var(--ed-shadow, none));
+}
+
+:root[data-ed-skin] .ed-entity-item-caption {
+    font-weight: 600;
+}
+
+:root[data-ed-skin] .ed-entity-item-caption::after {
+    color: var(--ed-accent-ink, var(--ed-accent));
+    font-size: 12px;
+}
+
+:root[data-ed-skin] .ed-entity-item-descr {
+    margin-left: 0;
+    color: var(--ed-muted);
+    font-size: 13px;
+}
+
+/* the Edit | Delete links in the grid's first column */
+:root[data-ed-skin] .keg-cell:first-child a {
+    color: var(--ed-accent-ink, var(--ed-accent));
+    font-weight: 600;
+    text-decoration: none;
+}
+
+:root[data-ed-skin] .keg-cell:first-child a:last-child {
+    color: var(--ed-danger);
+}
+
+:root[data-ed-skin] .keg-cell:first-child span {
+    color: var(--ed-border);
+}
+
+:root[data-ed-skin] .ed-progress-bar:before {
+    background-color: var(--ed-accent);
+}
+
+/* icons drawn as masks, so they take the skin's colour (the default look keeps its PNGs) */
+:root[data-ed-skin] .ed-calendar-icon,
+:root[data-ed-skin] .ed-timer-icon {
+    display: inline-block;
+    background: currentColor;
+    -webkit-mask: var(--ed-icon) center / 16px no-repeat;
+    mask: var(--ed-icon) center / 16px no-repeat;
+}
+
+:root[data-ed-skin] .ed-calendar-icon {
+    --ed-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Crect x='1.75' y='2.75' width='12.5' height='11.5' rx='2'/%3E%3Cpath d='M1.75 6.25h12.5M5 1.25v3M11 1.25v3'/%3E%3C/svg%3E");
+}
+
+:root[data-ed-skin] .ed-timer-icon {
+    --ed-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='9' r='5.75'/%3E%3Cpath d='M8 6v3l2 1.5M6 1.25h4'/%3E%3C/svg%3E");
+}

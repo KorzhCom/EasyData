@@ -25,6 +25,7 @@ import {
 import { computeColumnWidth, nextSortDirection } from './easy_grid_column_utils';
 
 import { EasyGridBase } from './easy_grid_types';
+import { SKIN_CHANGED_EVENT } from '../skins/skins';
 import { GridColumnList, GridColumn, GridColumnAlign } from './easy_grid_columns';
 import { CellRendererType, GridCellRenderer, GridCellRendererStore } from './easy_grid_cell_renderer';
 
@@ -147,6 +148,36 @@ export class EasyGrid implements EasyGridBase {
 
         this.setSlot(this.options.slot);
         this.init(this.options);
+
+        if (typeof document !== 'undefined') {
+            document.addEventListener(SKIN_CHANGED_EVENT, this.onSkinChanged);
+        }
+    }
+
+    /** A new skin or density changes fonts and row heights: measure the grid again.
+     * A grid whose slot has left the page stops listening. */
+    private onSkinChanged = () => {
+        if (!this.slot || !this.slot.isConnected) {
+            document.removeEventListener(SKIN_CHANGED_EVENT, this.onSkinChanged);
+            return;
+        }
+        this.relayout();
+    }
+
+    /** Measures the grid again and re-renders it: the auto-fitted column widths and the
+     * viewport height are computed anew, while the widths the user set by dragging stay.
+     * Call it after anything that changes the grid's fonts or sizes, such as switching
+     * the skin or the density (applySkin() does it for every grid on the page). */
+    public relayout() {
+        this.calculatedColumnWidths.clear();
+        this.columns.getItems().forEach(col => {
+            if (col.dataColumn) col.dataColumn.calculatedWidth = 0;
+        });
+        if (this.options.fixHeightOnFirstRender && this.slot) {
+            this.slot.style.height = '';
+        }
+        this.firstRender = true;
+        this.refresh();
     }
 
     private mergeOptions(options: EasyGridOptions): EasyGridOptions {
@@ -334,6 +365,9 @@ export class EasyGrid implements EasyGridBase {
 
     /** This function is called when the grid is destroyed */
     public destroy() {
+        if (typeof document !== 'undefined') {
+            document.removeEventListener(SKIN_CHANGED_EVENT, this.onSkinChanged);
+        }
         this.slot.innerHTML = "";
     }
 
