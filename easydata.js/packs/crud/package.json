@@ -1,6 +1,6 @@
 {
     "name": "@easydata/crud",
-    "version": "1.7.0",
+    "version": "1.7.0-rc01",
     "description": "EasyData.JS UI widgets and views for CRUD manipulations",
     "types": "./dist/public_api.d.ts",
     "main": "./dist/easydata.crud.cjs.js",
