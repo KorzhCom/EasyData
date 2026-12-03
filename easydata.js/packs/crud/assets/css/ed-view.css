@@ -11,11 +11,11 @@
 .ed-entity-item {
     position: relative;
     display: block;
-    padding: .75rem 1.25rem;
+    padding: var(--ed-card-pad, .75rem 1.25rem);
     margin-bottom: -1px;
-    background-color: #fff;
-    border-bottom: 1px solid rgba(0,0,0,.125);
-    border-top: 1px solid rgba(0,0,0,.125);    
+    background-color: var(--ed-surface, #fff);
+    border-bottom: 1px solid var(--ed-border, rgba(0,0,0,.125));
+    border-top: 1px solid var(--ed-border, rgba(0,0,0,.125));    
     border-left: none;
     border-right: none;
     font-size: 1.2em;
@@ -23,8 +23,8 @@
 
 .ed-entity-item:hover {
     cursor: pointer;
-    background-color: #3498DB;
-    color: white;
+    background-color: var(--ed-accent-fill, var(--ed-accent, #3498DB));
+    color: var(--ed-on-accent, white);
 }
 
 .ed-root {
@@ -33,7 +33,7 @@
 }
 
 .ed-menu-description {
-    margin: 50px auto;
+    margin: var(--ed-desc-m, 50px auto);
     text-align: center;
     font-size: 1.5em;
 }
@@ -70,7 +70,7 @@
 	left: 0;
     z-index: 65000;
     overflow: hidden;
-    background-color: #ddd;
+    background-color: var(--ed-surface-2, #ddd);
   }
 
   .ed-progress-bar:before {
@@ -80,7 +80,7 @@
     left: -200px;
     width: 200px;
     height: 4px;
-    background-color: #2980b9;
+    background-color: var(--ed-accent, #2980b9);
     animation: ed-progress-bar-loading 2s linear infinite;
   }
   

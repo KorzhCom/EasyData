@@ -1,9 +1,9 @@
 /* EasyData forms: DateTime picker */
 .kdtp {
-    border: 1px solid silver;
-    background-color: white;
-    box-shadow: 4px 8px 15px 0px rgba(0,0,0,.16);
-    border-radius: 8px;
+    border: var(--ed-bw, 1px) solid var(--ed-border, silver);
+    background-color: var(--ed-surface, white);
+    box-shadow: var(--ed-shadow-lg, 4px 8px 15px 0px rgba(0,0,0,.16));
+    border-radius: var(--ed-r, 8px);
     overflow: hidden;    
     z-index: 100000;
     outline: none;
@@ -20,9 +20,9 @@
 .kdtp-button {
     height: 2.5em;
     flex: 1;
-    background-color: #0099CC;
+    background-color: var(--ed-accent-fill, var(--ed-accent, #0099CC));
     border: none;
-    color: white;
+    color: var(--ed-on-accent, white);
     text-align: center;
     text-decoration: none;
     cursor: pointer;    
@@ -35,12 +35,12 @@
 
 .kdtp-button-now {
     border: none;
-    background-color: white;
-    color: #0099CC;
+    background-color: var(--ed-surface, white);
+    color: var(--ed-accent-ink, var(--ed-accent, #0099CC));
 }
 
 .kdtp-button:nth-child(2) {
-    border-top-left-radius: 8px;
+    border-top-left-radius: var(--ed-r, 8px);
 }
 
 .kdtp-button:not(:first-child) {
@@ -269,19 +269,19 @@
 
     font-size: 1em;
     padding: 2px 5px;
-    border: 1px solid silver;
+    border: 1px solid var(--ed-border, silver);
     outline: none;
-    background: #fff;
-    color: #262626;
+    background: var(--ed-input, var(--ed-surface, #fff));
+    color: var(--ed-text, #262626);
 }
 
 .kdtp-cal-header-input.error {
-    border-color: red;
+    border-color: var(--ed-danger, red);
 }
 
 .kdtp-cal-header {
-    background-color: #0099CC;
-    color: white;
+    background-color: var(--ed-accent-fill, var(--ed-accent, #0099CC));
+    color: var(--ed-on-accent, white);
     text-align: center;
     font-size: 1.2em;
     font-weight: 600;
@@ -301,13 +301,13 @@
     font-size: 3em;
     font-weight: 600;
     width: 1em;
-    color: #777777;
+    color: var(--ed-muted, #777777);
     text-align: center;    
 }
 
 .kdtp-cal-nav-prev:hover, .kdtp-cal-nav-next:hover {
     cursor: pointer;
-    color: #0099CC;
+    color: var(--ed-accent-ink, var(--ed-accent, #0099CC));
 }
 
 .kdtp-cal-nav-selectors {
@@ -328,16 +328,16 @@
 
 .kdtp-cal-nav-selectors select {
     border: none;
-    color: #777777;
+    color: var(--ed-muted, #777777);
     font-weight: 600;
 }
 
 .kdtp-cal-nav-selectors select:hover {
-    color: #0099CC;
+    color: var(--ed-accent-ink, var(--ed-accent, #0099CC));
 }
 
 .kdtp-cal-nav-selectors select:hover option {
-    color: #777777;
+    color: var(--ed-muted, #777777);
 }
 
 .kdtp-cal-weekday {
@@ -347,11 +347,11 @@
     height: 1.8em;
     font-weight: 600;
 	font-size: 0.8em;
-    color: #262626;
+    color: var(--ed-text, #262626);
 }
 
 .kdtp-cal-weekday.kdtp-cal-weekend {
-    color: #ff685d;
+    color: var(--ed-weekend, var(--ed-danger, #ff685d));
 }
 
 .kdtp-cal-day, .kdtp-cal-day-empty {
@@ -359,23 +359,23 @@
     align-items: center;
     justify-content: center;
     height: 1.5em;
-    color: #262626;
-    border-radius: 4px;
+    color: var(--ed-text, #262626);
+    border-radius: var(--ed-r-xs, 4px);
 }
 
 .kdtp-cal-day.kdtp-cal-weekend {
-    color: #ff685d;
+    color: var(--ed-weekend, var(--ed-danger, #ff685d));
     font-weight: 700;
 }
 
 .kdtp-cal-day:hover, .kdtp-cal-day-selected {
-    border: 2px solid #0099CC;
+    border: 2px solid var(--ed-accent, #0099CC);
     font-weight: 700;
     cursor: pointer;
 }
 
 .kdtp-cal-day-current {
-    background-color: lightgray;
+    background-color: var(--ed-surface-2, lightgray);
 }
 
 .kdtp-tp {
@@ -395,8 +395,8 @@
     -ms-flex: 0 0 5em;
     text-align: center;
     font-weight: 600;
-    color: #777777;
-    border: 2px solid #0099CC;
+    color: var(--ed-muted, #777777);
+    border: 2px solid var(--ed-accent, #0099CC);
     border-radius: 6px;
     margin-right: 0.5em;
 }
@@ -415,7 +415,7 @@
     -ms-flex-align:center;
     align-items:center;
     height: 1.5em;
-    background:linear-gradient(to right,#c5c5c5,#c5c5c5) left 50%/100% 1px no-repeat;
+    background:linear-gradient(to right,var(--ed-border, #c5c5c5),var(--ed-border, #c5c5c5)) left 50%/100% 1px no-repeat;
 }
 
 .kdtp-tp-time-row input[type=range] {
@@ -447,13 +447,13 @@
 }
 
 .kdtp-tp-time-row input[type=range]:focus::-webkit-slider-thumb {
-    background:#0099CC;
-    border-color:#0099CC
+    background:var(--ed-accent, #0099CC);
+    border-color:var(--ed-accent, #0099CC)
 }
 
 .kdtp-tp-time-row input[type=range]:focus::-moz-range-thumb {
-    background:#0099CC;
-    border-color:#0099CC
+    background:var(--ed-accent, #0099CC);
+    border-color:var(--ed-accent, #0099CC)
 }
 
 .kdtp-tp-time-row input[type=range]:focus::-ms-thumb {
@@ -467,8 +467,8 @@
     height:12px;
     width:12px;
     border-radius:3px;
-    border:1px solid #c5c5c5;
-    background:#fff;
+    border:1px solid var(--ed-border, #c5c5c5);
+    background:var(--ed-surface, #fff);
     cursor:pointer;
     transition:background .2s;
     margin-top:-6px
@@ -479,8 +479,8 @@
     height:12px;
     width:12px;
     border-radius:3px;
-    border:1px solid #c5c5c5;
-    background:#fff;
+    border:1px solid var(--ed-border, #c5c5c5);
+    background:var(--ed-surface, #fff);
     cursor:pointer;
     transition:background .2s
 }
