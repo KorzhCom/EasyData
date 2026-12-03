@@ -1,0 +1,33 @@
+/* EasyData skin: Clarity (light)
+ * Fonts: Inter. This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="clarity">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="clarity"] {
+    color-scheme: light;
+    --ed-font: Inter,system-ui,sans-serif;
+    --ed-surface: #ffffff;
+    --ed-surface-2: #f4f4f5;
+    --ed-head-bg: #fafafa;
+    --ed-text: #18181b;
+    --ed-muted: #71717a;
+    --ed-border: #e4e4e7;
+    --ed-border-strong: #d4d4d8;
+    --ed-row-line: #f0f0f2;
+    --ed-zebra: transparent;
+    --ed-hover: #f7f7fe;
+    --ed-active: #eef0ff;
+    --ed-accent: #4f46e5;
+    --ed-on-accent: #fff;
+    --ed-ring: rgba(79,70,229,.18);
+    --ed-danger: #dc2626;
+    --ed-r: 10px;
+    --ed-r-sm: 7px;
+    --ed-r-lg: 14px;
+    --ed-bw: 1px;
+    --ed-shadow: 0 1px 2px rgba(24,24,27,.05);
+    --ed-shadow-hover: 0 6px 18px -8px rgba(24,24,27,.18);
+    --ed-shadow-lg: 0 24px 64px -12px rgba(24,24,27,.28);
+    --ed-overlay: rgba(24,24,27,.32);
+    --ed-row-h: 36px;
+}

@@ -1,0 +1,107 @@
+/* EasyData skin: Hacker Press Night (dark)
+ * Fonts: IBM Plex Mono (text), VT323 (titles). This file does not load them: add them to the page yourself.
+ * Turn it on with <html data-ed-skin="hacker-press-night">; it works with data-ed-density="compact" too.
+ */
+
+:root[data-ed-skin="hacker-press-night"] {
+    color-scheme: dark;
+    --ed-font: 'IBM Plex Mono',ui-monospace,monospace;
+    --ed-font-head: VT323,'IBM Plex Mono',monospace;
+    --ed-h-w: 400;
+    --ed-surface: #121212;
+    --ed-surface-2: #1c1c1c;
+    --ed-head-bg: #00ff00;
+    --ed-input: #0e0e0e;
+    --ed-text: #e9e9e9;
+    --ed-muted: #9a9a9a;
+    --ed-border: #3a3a3a;
+    --ed-border-strong: #5a5a5a;
+    --ed-row-line: #222222;
+    --ed-zebra: #101010;
+    --ed-hover: rgba(0,255,0,.07);
+    --ed-active: rgba(255,242,0,.13);
+    --ed-accent: #00ff00;
+    --ed-accent-ink: #00ff00;
+    --ed-accent-fill: #00ff00;
+    --ed-accent-border: #00ff00;
+    --ed-on-accent: #000000;
+    --ed-ring: rgba(0,255,0,.3);
+    --ed-danger: #ff5c5c;
+    --ed-r: 0px;
+    --ed-r-sm: 0px;
+    --ed-r-lg: 0px;
+    --ed-r-xs: 0px;
+    --ed-r-btn: 0px;
+    --ed-r-page: 0px;
+    --ed-bw: 2px;
+    --ed-shadow: 4px 4px 0 #00ff00;
+    --ed-shadow-sm: 3px 3px 0 #262626;
+    --ed-shadow-hover: 4px 4px 0 #00ff00;
+    --ed-shadow-lg: 8px 8px 0 #00ff00;
+    --ed-btn-shadow: 2px 2px 0 #2c2c2c;
+    --ed-overlay: rgba(0,0,0,.65);
+    --ed-ob: 0px;
+    --ed-head-ink: #000000;
+    --ed-head-tt: uppercase;
+    --ed-head-ls: .04em;
+    --ed-head-size: 11px;
+    --ed-icon-filter: invert(1);
+    --ed-row-h: 34px;
+}
+
+:root[data-ed-skin="hacker-press-night"] .keg-footer {
+    background: #121212;
+}
+
+:root[data-ed-skin="hacker-press-night"] .kdlg-footer {
+    background: #161616;
+}
+
+:root[data-ed-skin="hacker-press-night"] .keg-header-cell-resize:after {
+    background: rgba(0,0,0,.25) !important;
+}
+
+:root[data-ed-skin="hacker-press-night"] .keg-row-active {
+    box-shadow: inset 4px 0 0 #fff200;
+}
+
+:root[data-ed-skin="hacker-press-night"] .kdlg-header {
+    background: #00ff00;
+    border-bottom: 2px solid #00ff00;
+}
+
+:root[data-ed-skin="hacker-press-night"] .kdlg-header-title {
+    color: #000;
+    font-size: 30px;
+    line-height: 1;
+}
+
+html:root[data-ed-skin="hacker-press-night"][data-ed-density="compact"] .kdlg-header-title {
+    font-size: 24px;
+}
+
+:root[data-ed-skin="hacker-press-night"] .kdlg-modal-close {
+    background: #000;
+}
+
+:root[data-ed-skin="hacker-press-night"] .kdlg-modal-close::before,
+:root[data-ed-skin="hacker-press-night"] .kdlg-modal-close::after {
+    background: #00ff00;
+}
+
+:root[data-ed-skin="hacker-press-night"] .keg-header-btn-plus a {
+    border-color: #000;
+}
+
+:root[data-ed-skin="hacker-press-night"] .keg-header-btn-plus a {
+    background: #000 !important;
+}
+
+:root[data-ed-skin="hacker-press-night"] .keg-header-btn-plus a::before {
+    color: #00ff00;
+}
+
+:root[data-ed-skin="hacker-press-night"] .kfrm-button:active {
+    transform: translate(2px,2px);
+    box-shadow: none;
+}

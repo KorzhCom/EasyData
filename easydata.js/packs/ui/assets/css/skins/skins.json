@@ -1,0 +1,10 @@
+[
+    { "id": "clarity", "name": "Clarity", "mode": "light" },
+    { "id": "sage", "name": "Editorial Sage", "mode": "light" },
+    { "id": "mint", "name": "Soft Mint", "mode": "light" },
+    { "id": "slate-teal", "name": "Slate Teal", "mode": "light" },
+    { "id": "hacker-press", "name": "Hacker Press", "mode": "light" },
+    { "id": "slate-teal-night", "name": "Slate Teal Night", "mode": "dark" },
+    { "id": "espresso", "name": "Espresso", "mode": "dark" },
+    { "id": "hacker-press-night", "name": "Hacker Press Night", "mode": "dark" }
+]
