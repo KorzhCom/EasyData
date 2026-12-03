@@ -10,6 +10,7 @@
     --ed-surface-2: #edf6f2;
     --ed-head-bg: #f7fbf9;
     --ed-text: #11302a;
+    --ed-head-ink: #5a7068;
     --ed-muted: #5d7a72;
     --ed-border: #dcebe5;
     --ed-border-strong: #bfd9ce;
@@ -18,9 +19,11 @@
     --ed-hover: #eaf8f2;
     --ed-active: #d6f3e8;
     --ed-accent: #0f9f74;
+    --ed-accent-fill: #0c8466; /* darker than the accent: white text on it meets WCAG AA */
+    --ed-accent-ink: #087a5a;
     --ed-on-accent: #fff;
     --ed-ring: rgba(15,159,116,.2);
-    --ed-danger: #e5484d;
+    --ed-danger: #d13b41;
     --ed-r: 16px;
     --ed-r-sm: 12px;
     --ed-r-lg: 24px;
