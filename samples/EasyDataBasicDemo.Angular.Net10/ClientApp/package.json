@@ -31,9 +31,9 @@
     "rxjs": "~6.6.0",
     "tslib": "^2.1.0",
     "zone.js": "~0.11.4",
-    "@easydata/core": "1.7.0-rc01",
-    "@easydata/ui": "1.7.0-rc01",
-    "@easydata/crud": "1.7.0-rc01"
+    "@easydata/core": "1.7.0",
+    "@easydata/ui": "1.7.0",
+    "@easydata/crud": "1.7.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "~13.0.2",
