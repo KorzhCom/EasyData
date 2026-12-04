@@ -1,0 +1,28 @@
+/* The demo page in the Hacker Press Night skin (dark).
+ * The EasyData widgets get theirs from the library's easydata.skin.hacker-press-night.css; this file styles
+ * the rest of the page: background, navbar, headings, links, footer, and loads the fonts. */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&display=swap");
+
+:root[data-ed-skin="hacker-press-night"] {
+    --demo-bg: #0b0b0b;
+    --demo-text: #e9e9e9;
+    --demo-muted: #9a9a9a;
+    --demo-line: #3a3a3a;
+    --demo-accent: #00ff00;
+    --demo-on-accent: #000;
+    --demo-link: #00ff00;
+    --demo-font: 'IBM Plex Mono',ui-monospace,monospace;
+    --demo-font-head: VT323,'IBM Plex Mono',monospace;
+    --demo-h-w: 400;
+    --demo-h-ls: 0;
+    --demo-h1: 46px;
+    --demo-h1-compact: 34px;
+    --demo-nav-bg: #000000;
+    --demo-logo-border: 2px solid #00ff00;
+    --demo-logo-radius: 0;
+    --demo-control-bg: #0e0e0e;
+    --demo-control-radius: 0;
+    --demo-nav-border: 2px solid #00ff00;
+    --demo-control-border: #00ff00;
+}
