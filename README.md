@@ -358,7 +358,7 @@ easydata.ui.builtInSkins;             // [{ id, name, mode: 'light' | 'dark' }, 
 
 **Your own skin.** A skin only sets `--ed-*` CSS variables under `:root[data-ed-skin="<your-id>"]`: copy one of the files in `easydata.js/packs/ui/assets/css/skins/` and change the values.
 
-**The demo.** `samples/EasyDataBasicDemo.MVC.Net6` has a skin picker in its navbar. A skin there restyles the whole page: the library's skin file covers the EasyData widgets, and the demo's own `wwwroot/css/skins/<id>.css` the navbar, background, headings and fonts.
+**The demos.** `samples/EasyDataBasicDemo.MVC.Net10`, `samples/EasyDataBasicDemo.RazorPages.Net10` and `samples/EasyDataBasicDemo.RazorPages.Net11` have a skin picker in their navbar. A skin there restyles the whole page: the library's skin file covers the EasyData widgets, and the demo's own `wwwroot/css/skins/<id>.css` the navbar, background, headings and fonts.
 
 ## FAQ
 

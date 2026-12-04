@@ -1,0 +1,15 @@
+@page "/easydata/{url?}"
+@model EasyDataBasicDemo.Pages.EasyDataModel
+@{
+    ViewData["Title"] = "Entities";
+}
+
+<div id="EasyDataContainer"></div>
+
+@section Scripts {
+    <script>
+        window.addEventListener('load', function () {
+            new easydata.crud.EasyDataViewDispatcher().run();
+        });
+    </script>
+}

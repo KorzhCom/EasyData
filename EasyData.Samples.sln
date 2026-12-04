@@ -3,25 +3,25 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.32014.148
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.RazorPages.NetCore31", "samples\EasyDataBasicDemo.RazorPages.NetCore31\EasyDataBasicDemo.RazorPages.NetCore31.csproj", "{A7B1EF24-2DDF-4512-AF72-34102913BF78}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.RazorPages.Net11", "samples\EasyDataBasicDemo.RazorPages.Net11\EasyDataBasicDemo.RazorPages.Net11.csproj", "{A7B1EF24-2DDF-4512-AF72-34102913BF78}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.RazorPages.Net6", "samples\EasyDataBasicDemo.RazorPages.Net6\EasyDataBasicDemo.RazorPages.Net6.csproj", "{409FEE7C-2FDA-4122-974F-1306063E8BA3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.RazorPages.Net10", "samples\EasyDataBasicDemo.RazorPages.Net10\EasyDataBasicDemo.RazorPages.Net10.csproj", "{409FEE7C-2FDA-4122-974F-1306063E8BA3}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.MVC.Net6", "samples\EasyDataBasicDemo.MVC.Net6\EasyDataBasicDemo.MVC.Net6.csproj", "{372941BD-ED35-4AA2-B5CC-946527F66440}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.MVC.Net10", "samples\EasyDataBasicDemo.MVC.Net10\EasyDataBasicDemo.MVC.Net10.csproj", "{372941BD-ED35-4AA2-B5CC-946527F66440}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.Angular.Net6", "samples\EasyDataBasicDemo.Angular.Net6\EasyDataBasicDemo.Angular.Net6.csproj", "{4BBC1DDE-416B-4370-9345-0A0FAA53ED63}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.Angular.Net10", "samples\EasyDataBasicDemo.Angular.Net10\EasyDataBasicDemo.Angular.Net10.csproj", "{4BBC1DDE-416B-4370-9345-0A0FAA53ED63}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.React.Net10", "samples\EasyDataBasicDemo.React.Net10\EasyDataBasicDemo.React.Net10.csproj", "{A1FFADD3-A719-4989-AF96-76CF057595F2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.BlazorAppServer.Net6", "samples\EasyDataBasicDemo.BlazorAppServer.Net6\EasyDataBasicDemo.BlazorAppServer.Net6.csproj", "{7D40E51C-607D-4017-A11B-901D3AA62DC1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EasyDataBasicDemo.BlazorAppServer.Net10", "samples\EasyDataBasicDemo.BlazorAppServer.Net10\EasyDataBasicDemo.BlazorAppServer.Net10.csproj", "{7D40E51C-607D-4017-A11B-901D3AA62DC1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EasyDataBasicDemo.BlazorWebAsm.Net6.Server", "samples\EasyDataBasicDemo.BlazorWebAsm.Net6\Server\EasyDataBasicDemo.BlazorWebAsm.Net6.Server.csproj", "{E5D61E8C-0F94-4AA6-BEC2-90AF75F79BC7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EasyDataBasicDemo.BlazorWebAsm.Net10.Server", "samples\EasyDataBasicDemo.BlazorWebAsm.Net10\Server\EasyDataBasicDemo.BlazorWebAsm.Net10.Server.csproj", "{E5D61E8C-0F94-4AA6-BEC2-90AF75F79BC7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EasyDataBasicDemo.BlazorWebAsm.Net6.Client", "samples\EasyDataBasicDemo.BlazorWebAsm.Net6\Client\EasyDataBasicDemo.BlazorWebAsm.Net6.Client.csproj", "{B057469E-32A2-4CC8-99C9-AA8E9439A352}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EasyDataBasicDemo.BlazorWebAsm.Net10.Client", "samples\EasyDataBasicDemo.BlazorWebAsm.Net10\Client\EasyDataBasicDemo.BlazorWebAsm.Net10.Client.csproj", "{B057469E-32A2-4CC8-99C9-AA8E9439A352}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EasyDataBasicDemo.BlazorWebAsm.Net6.Shared", "samples\EasyDataBasicDemo.BlazorWebAsm.Net6\Shared\EasyDataBasicDemo.BlazorWebAsm.Net6.Shared.csproj", "{8E8FF59C-05B1-4902-9894-6E09C7C6DBE6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EasyDataBasicDemo.BlazorWebAsm.Net10.Shared", "samples\EasyDataBasicDemo.BlazorWebAsm.Net10\Shared\EasyDataBasicDemo.BlazorWebAsm.Net10.Shared.csproj", "{8E8FF59C-05B1-4902-9894-6E09C7C6DBE6}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "EasyDataBasicDemo.BlazorWebAsm.Net6", "EasyDataBasicDemo.BlazorWebAsm.Net6", "{B86364F5-A2C3-4578-AE5A-41B61D831E7D}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "EasyDataBasicDemo.BlazorWebAsm.Net10", "EasyDataBasicDemo.BlazorWebAsm.Net10", "{B86364F5-A2C3-4578-AE5A-41B61D831E7D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

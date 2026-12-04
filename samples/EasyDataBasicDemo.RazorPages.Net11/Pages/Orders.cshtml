@@ -1,0 +1,17 @@
+@page "/orders"
+@model EasyDataBasicDemo.Pages.OrdersModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div id="EasyDataContainer"></div>
+
+@section Scripts {
+    <script>
+        window.addEventListener('load', function () {
+            new easydata.crud.EasyDataViewDispatcher({
+                rootEntity: 'Order'
+            }).run();
+        });
+    </script>
+}
