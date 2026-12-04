@@ -3,7 +3,7 @@
 //   node skin-screenshots.mjs shoot   <baseUrl> <outDir> [skin|-] [comfortable|compact]
 //   node skin-screenshots.mjs compare <dirA> <dirB>
 //
-// "shoot" opens the demo (samples/EasyDataBasicDemo.MVC.Net6, Development environment) and
+// "shoot" opens the demo (samples/EasyDataBasicDemo.MVC.Net10, Development environment) and
 // captures the entity list, the Orders grid, the add/edit/delete dialogs and the date picker.
 // The skin and density are set as attributes on <html> before any page script runs, so the
 // shots do not depend on the demo's own switcher. "-" means no skin (the default look).

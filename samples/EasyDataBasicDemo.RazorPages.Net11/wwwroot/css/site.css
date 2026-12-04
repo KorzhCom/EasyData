@@ -1,0 +1,192 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* ===== Navbar and footer =====
+ * These replace Bootstrap's bg-white / border-bottom / text-dark / text-muted utility classes,
+ * which carry !important and would beat any skin. The values are the same. */
+
+.demo-nav {
+  background-color: #fff;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.demo-nav .navbar-nav .demo-nav-link {
+  color: #343a40;
+}
+
+.demo-footer {
+  border-top: 1px solid #dee2e6;
+  color: #6c757d;
+}
+
+.demo-logo {
+  display: none;
+}
+
+/* the skin and density picker */
+.demo-skin-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.demo-skin-picker[hidden] {
+  display: none;
+}
+
+.demo-skin-picker label {
+  margin: 0;
+  color: #6c757d;
+}
+
+.demo-skin-picker select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #212529;
+}
+
+.demo-density {
+  display: inline-flex;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.demo-density button {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #495057;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.demo-density button[aria-pressed="true"] {
+  background-color: #e9ecef;
+  color: #212529;
+  font-weight: 600;
+}
+
+/* ===== With a skin (<html data-ed-skin="...">) =====
+ * Each css/skins/<id>.css sets the --demo-* variables below (and the matching --ed-* ones
+ * come from the library's skin file). */
+
+:root[data-ed-skin] body {
+  background-color: var(--demo-bg);
+  color: var(--demo-text);
+  font-family: var(--demo-font);
+}
+
+:root[data-ed-skin] .demo-nav {
+  background-color: var(--demo-nav-bg);
+  border-bottom: var(--demo-nav-border, 1px solid var(--demo-line));
+  box-shadow: var(--demo-nav-shadow, none);
+}
+
+:root[data-ed-skin] .demo-nav .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--demo-brand-ink, var(--demo-text));
+  font-family: var(--demo-font-head, var(--demo-font));
+  font-weight: 600;
+}
+
+:root[data-ed-skin] .demo-logo {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--demo-logo-radius, 6px);
+  background: var(--demo-logo-bg, var(--demo-accent));
+  border: var(--demo-logo-border, 0);
+  box-shadow: var(--demo-logo-shadow, none);
+}
+
+:root[data-ed-skin] .demo-nav .navbar-nav .demo-nav-link {
+  color: var(--demo-nav-ink, var(--demo-muted));
+}
+
+:root[data-ed-skin] .demo-nav .navbar-nav .demo-nav-link:hover,
+:root[data-ed-skin] .demo-nav .navbar-nav .demo-nav-link.active {
+  color: var(--demo-nav-ink-active, var(--demo-text));
+}
+
+:root[data-ed-skin] main h1 {
+  font-family: var(--demo-font-head, var(--demo-font));
+  font-weight: var(--demo-h-w, 700);
+  letter-spacing: var(--demo-h-ls, -.02em);
+  font-size: var(--demo-h1, 2.25rem);
+  color: var(--demo-text);
+}
+
+:root[data-ed-skin] main a:not([class]) {
+  color: var(--demo-link, var(--demo-accent));
+  font-weight: 500;
+}
+
+:root[data-ed-skin] .demo-footer {
+  border-top: 1px solid var(--demo-line);
+  color: var(--demo-muted);
+}
+
+:root[data-ed-skin] .demo-footer a {
+  color: var(--demo-link, var(--demo-accent));
+}
+
+:root[data-ed-skin] .demo-skin-picker label {
+  color: var(--demo-nav-ink, var(--demo-muted));
+}
+
+:root[data-ed-skin] .demo-skin-picker select,
+:root[data-ed-skin] .demo-density {
+  border: 1px solid var(--demo-control-border, var(--demo-line));
+  border-radius: var(--demo-control-radius, 6px);
+}
+
+:root[data-ed-skin] .demo-skin-picker select {
+  background-color: var(--demo-control-bg, var(--demo-bg));
+  color: var(--demo-control-ink, var(--demo-text));
+  font-family: var(--demo-font);
+}
+
+:root[data-ed-skin] .demo-density button {
+  color: var(--demo-control-ink, var(--demo-text));
+  font-family: var(--demo-font);
+  opacity: .75;
+}
+
+:root[data-ed-skin] .demo-density button[aria-pressed="true"] {
+  background-color: var(--demo-accent);
+  color: var(--demo-on-accent, #fff);
+  opacity: 1;
+}
+
+/* Compact: a tighter page around the tighter widgets */
+html:root[data-ed-density="compact"] .demo-nav.mb-3 {
+  margin-bottom: .5rem !important;
+}
+
+html:root[data-ed-density="compact"][data-ed-skin] main h1 {
+  font-size: var(--demo-h1-compact, 1.6rem);
+}

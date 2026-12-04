@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@easydata/core": "^1.5.11",
-    "@easydata/crud": "^1.5.11",
-    "@easydata/ui": "^1.5.11",
+    "@easydata/core": "^1.7.0-rc01",
+    "@easydata/crud": "^1.7.0-rc01",
+    "@easydata/ui": "^1.7.0-rc01",
     "bootstrap": "^5.3.8",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

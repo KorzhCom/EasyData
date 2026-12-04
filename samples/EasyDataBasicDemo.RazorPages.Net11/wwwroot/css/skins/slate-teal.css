@@ -1,0 +1,31 @@
+/* The demo page in the Slate Teal skin (light).
+ * The EasyData widgets get theirs from the library's easydata.skin.slate-teal.css; this file styles
+ * the rest of the page: background, navbar, headings, links, footer, and loads the fonts. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root[data-ed-skin="slate-teal"] {
+    --demo-bg: #f4f7fa;
+    --demo-text: #1e293b;
+    --demo-muted: #64748b;
+    --demo-line: #e2e8f0;
+    --demo-accent: #0f766e;
+    --demo-on-accent: #fff;
+    --demo-link: #0f766e;
+    --demo-font: Inter,system-ui,sans-serif;
+    --demo-h-w: 700;
+    --demo-h-ls: -.025em;
+    --demo-nav-bg: #0f172a;
+    --demo-logo-radius: 8px;
+    --demo-control-bg: #1e293b;
+    --demo-control-radius: 8px;
+    --demo-nav-ink: #cbd5e1;
+    --demo-nav-ink-active: #fff;
+    --demo-brand-ink: #fff;
+    --demo-nav-border: 1px solid #1e293b;
+    --demo-nav-shadow: 0 4px 6px -1px rgba(15,23,42,.15);
+    --demo-logo-bg: linear-gradient(135deg,#14b8a6,#2563eb);
+    --demo-logo-shadow: 0 6px 14px -4px rgba(4,47,46,.6);
+    --demo-control-ink: #e2e8f0;
+    --demo-control-border: #334155;
+}

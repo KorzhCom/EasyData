@@ -390,7 +390,7 @@ docs2
 /playground/EasyDataAspNetCoreTest01/wwwroot/js/easydata.min.js
 /playground/EasyDataAspNetCoreTest03/wwwroot/css
 /playground/EasyDataAspNetCoreTest03/wwwroot/js
-/samples/EasyDataBasicDemo.MVC.Net6/wwwroot/lib/easydata
+/samples/EasyDataBasicDemo.MVC.Net10/wwwroot/lib/easydata
 /playground/EasyDataAspNetCoreTest01/wwwroot/js/easydata-all.js
 /playground/EasyDataAspNetCoreTest01/wwwroot/js/easydata-all.min.js
 easydata.js/.npmrc

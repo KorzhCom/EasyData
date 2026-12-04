@@ -1,0 +1,107 @@
+@{
+    // EasyData's scripts, styles and skins, from the CDN
+    const string easyDataBase = "https://cdn.korzh.com/ed/1.7.0/";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EasyData Demo</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="@(easyDataBase)easydata.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EasyDataBasicDemo.RazorPages.Net11.styles.css" asp-append-version="true" />
+    <script>
+        // The skin picker's settings; skins.js uses the same ones when the user switches.
+        window.edDemoSkins = {
+            libraryBase: '@(easyDataBase)skins/',     // easydata.skin.<id>.min.css: the EasyData widgets
+            demoBase: '@Url.Content("~/css/skins/")',  // <id>.css: this demo's own page (navbar, background, fonts)
+            minified: true
+        };
+        // Apply the saved skin and density before anything is drawn, so the page never flashes the default look.
+        (function (cfg) {
+            var skin = '', density = '';
+            try {
+                skin = localStorage.getItem('ed-demo-skin') || '';
+                density = localStorage.getItem('ed-demo-density') || '';
+            } catch (e) { }
+            if (!/^[a-z0-9-]+$/.test(skin)) skin = '';
+            var root = document.documentElement;
+            if (density === 'compact') root.setAttribute('data-ed-density', 'compact');
+            if (skin) {
+                root.setAttribute('data-ed-skin', skin);
+                // the same hrefs applySkin() produces, so it can swap these links later
+                document.write(
+                    '<link rel="stylesheet" data-ed-skin-css="' + skin + '" href="' + cfg.libraryBase + 'easydata.skin.' + skin + (cfg.minified ? '.min' : '') + '.css">' +
+                    '<link rel="stylesheet" data-ed-skin-css="' + skin + '" href="' + cfg.demoBase + skin + '.css">');
+            }
+        })(window.edDemoSkins);
+    </script>
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light demo-nav mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index"><i class="demo-logo" aria-hidden="true"></i>EasyData Demo</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link demo-nav-link" asp-area="" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link demo-nav-link" asp-area="" asp-page="/EasyData">EasyData</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link demo-nav-link" asp-area="" asp-page="/Orders">Orders</a>
+                        </li>
+                    </ul>
+                    <div class="demo-skin-picker" id="skinPicker" hidden>
+                        <label for="skinSelect">Skin</label>
+                        <select id="skinSelect">
+                            <option value="">Default</option>
+                        </select>
+                        <div class="demo-density" role="group" aria-label="Density">
+                            <button type="button" data-density="comfortable">Comfortable</button>
+                            <button type="button" data-density="compact">Compact</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer demo-footer">
+        <div class="container">
+            EasyData Demo - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+            crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+            crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+            integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+            crossorigin="anonymous"></script>
+    <script src="@(easyDataBase)easydata.min.js"></script>
+    <script src="~/js/skins.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
