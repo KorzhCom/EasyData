@@ -19,8 +19,8 @@
     <PackageReference Include="Korzh.DbUtils.Import" Version="1.4.3" />
     <PackageReference Include="Korzh.DbUtils.SqlServer" Version="1.4.3" />
     <PackageReference Include="Korzh.DbUtils.Sqlite" Version="1.4.3" />
-    <PackageReference Include="EasyData.AspNetCore" Version="1.7.0-rc01" />
-    <PackageReference Include="EasyData.EntityFrameworkCore.Relational" Version="1.7.0-rc01" />
+    <PackageReference Include="EasyData.AspNetCore" Version="1.7.0" />
+    <PackageReference Include="EasyData.EntityFrameworkCore.Relational" Version="1.7.0" />
   </ItemGroup>
 
   <ItemGroup>
