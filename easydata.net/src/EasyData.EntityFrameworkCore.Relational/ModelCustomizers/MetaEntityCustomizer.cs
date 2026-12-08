@@ -11,6 +11,7 @@ namespace EasyData.EntityFrameworkCore
     /// </summary>
     public class MetaEntityCustomizer<TEntity> : IMetaEntityCustomizer<TEntity> where TEntity : class
     {
+        /// <summary>Gets the entity being customized.</summary>
         public MetaEntity Entity { get; private set; }
 
         private readonly MetaEntityAttrVoidCustomizer _voidAttributeBuilder;

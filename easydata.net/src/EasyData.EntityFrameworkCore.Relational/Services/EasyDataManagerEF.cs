@@ -13,16 +13,26 @@ using Newtonsoft.Json.Linq;
 using EasyData.EntityFrameworkCore;
 namespace EasyData.Services
 {
+    /// <summary>An <see cref="EasyDataManager"/> that works over an EF Core <c>DbContext</c>: loads the metadata from it, reads records with LINQ and saves changes with <c>SaveChangesAsync</c>.</summary>
+    /// <typeparam name="TDbContext">The type of the DbContext.</typeparam>
     public class EasyDataManagerEF<TDbContext> : EasyDataManager where TDbContext : DbContext
     {
+        /// <summary>The DbContext, taken from the services.</summary>
         protected readonly TDbContext DbContext;
 
+        /// <summary>Initializes a new instance of the <see cref="EasyDataManagerEF{TDbContext}"/> class.</summary>
+        /// <param name="services">The service provider. It must have <typeparamref name="TDbContext"/> registered.</param>
+        /// <param name="options">The EasyData options.</param>
+        /// <exception cref="ArgumentNullException">The DbContext is not registered in the services.</exception>
         public EasyDataManagerEF(IServiceProvider services, EasyDataOptions options) : base(services, options)
         {
             DbContext = (TDbContext)services.GetService(typeof(TDbContext))
                 ?? throw new ArgumentNullException($"DbContext is not registered in services: {typeof(TDbContext)}");
         }
 
+        /// <summary>Loads the metadata from the DbContext, using the loader options set in <see cref="EasyDataOptions"/>, then applies the model tuner.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="ct">The cancellation token.</param>
         public override Task LoadModelAsync(string modelId, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -33,6 +43,11 @@ namespace EasyData.Services
             Model.LoadFromDbContext(DbContext, loaderOptions);
             return base.LoadModelAsync(modelId, ct);
         }
+        /// <summary>Returns the default sorters of an entity, built from the attributes' <c>Sorting</c> values.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="ct">The cancellation token.</param>
+        /// <returns>The sorters.</returns>
         public override async Task<IEnumerable<EasySorter>> GetDefaultSortersAsync(string modelId, string sourceId, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -51,6 +66,16 @@ namespace EasyData.Services
                     });
         }
 
+        /// <summary>Fetches the records of an entity from the DbContext, filtered, sorted and paged. Lookup attributes are not included as columns.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="filters">The filters, or <c>null</c>.</param>
+        /// <param name="sorters">The sorters, or <c>null</c>.</param>
+        /// <param name="isLookup">Whether the data is requested for a lookup.</param>
+        /// <param name="offset">The number of records to skip, or <c>null</c>.</param>
+        /// <param name="fetch">The number of records to return, or <c>null</c> for all.</param>
+        /// <param name="ct">The cancellation token.</param>
+        /// <returns>The result set.</returns>
         public override async Task<EasyDataResultSet> FetchDatasetAsync(string modelId,
                 string sourceId,
                 IEnumerable<EasyFilter> filters = null,
@@ -111,6 +136,13 @@ namespace EasyData.Services
             return result;
         }
 
+        /// <summary>Returns the number of the entity's records that pass the filters.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="filters">The filters, or <c>null</c>.</param>
+        /// <param name="isLookup">Whether the data is requested for a lookup.</param>
+        /// <param name="ct">The cancellation token.</param>
+        /// <returns>The number of records.</returns>
         public override async Task<long> GetTotalRecordsAsync(string modelId, string sourceId,
             IEnumerable<EasyFilter> filters = null, bool isLookup = false, CancellationToken ct = default)
         {
@@ -125,6 +157,13 @@ namespace EasyData.Services
             return GetRecordCount(DbContext, entityType.ClrType, filters, isLookup);
         }
 
+        /// <summary>Finds a record by its key values.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="recordKeys">The key values by property name.</param>
+        /// <param name="ct">The cancellation token.</param>
+        /// <returns>The record.</returns>
+        /// <exception cref="RecordNotFoundException">There is no record with these keys.</exception>
         public override Task<object> FetchRecordAsync(string modelId, string sourceId, 
             Dictionary<string, string> recordKeys, CancellationToken ct = default)
         {
@@ -141,6 +180,12 @@ namespace EasyData.Services
             return Task.FromResult(record);
         }
 
+        /// <summary>Creates a record from the property values, adds it to the DbContext and saves the changes.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="props">The property values.</param>
+        /// <param name="ct">The cancellation token.</param>
+        /// <returns>The new record.</returns>
         public override async Task<object> CreateRecordAsync(string modelId, string sourceId, JObject props, 
             CancellationToken ct = default)
         {
@@ -158,6 +203,13 @@ namespace EasyData.Services
             return record;
         }
 
+        /// <summary>Finds a record by the key values in <paramref name="props"/>, sets the property values and saves the changes.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="props">The key and property values.</param>
+        /// <param name="ct">The cancellation token.</param>
+        /// <returns>The updated record.</returns>
+        /// <exception cref="RecordNotFoundException">There is no record with these keys.</exception>
         public override async Task<object> UpdateRecordAsync(string modelId, string sourceId, JObject props, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -179,6 +231,12 @@ namespace EasyData.Services
             return record;
         }
 
+        /// <summary>Finds a record by the key values in <paramref name="props"/>, removes it and saves the changes.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="props">The key values.</param>
+        /// <param name="ct">The cancellation token.</param>
+        /// <exception cref="RecordNotFoundException">There is no record with these keys.</exception>
         public override async Task DeleteRecordAsync(string modelId, string sourceId, JObject props, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();

@@ -424,18 +424,24 @@ namespace EasyData
             _idSearchIndex.Remove(id);
         }
 
+        /// <summary>Inserts an editor and adds it to the search index by ID.</summary>
+        /// <param name="index">The position.</param>
+        /// <param name="item">The editor.</param>
         protected override void InsertItem(int index, ValueEditor item)
         {
             base.InsertItem(index, item);
             AddToSearchIndex(item.Id, index);
         }
 
+        /// <summary>Removes an editor and its entry in the search index.</summary>
+        /// <param name="index">The position.</param>
         protected override void RemoveItem(int index)
         {
             DeleteFromSearchIndex(this[index].Id);
             base.RemoveItem(index);
         }
 
+        /// <summary>Removes all editors and clears the search index.</summary>
         protected override void ClearItems()
         {
             base.ClearItems();

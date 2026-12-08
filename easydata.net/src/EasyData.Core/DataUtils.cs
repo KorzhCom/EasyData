@@ -6,8 +6,15 @@ using System.Text;
 
 namespace EasyData
 {
+    /// <summary>Helper methods for names, keys, data types and date/time values.</summary>
     public class DataUtils
     {
+        /// <summary>
+        /// Turns an identifier into a readable name: underscores become spaces, the first letter is capitalized
+        /// and words in camel case are separated (<c>OrderDate</c> becomes <c>Order Date</c>).
+        /// </summary>
+        /// <param name="name">The identifier.</param>
+        /// <returns>The readable name.</returns>
         public static string PrettifyName(string name)
         {
 
@@ -90,6 +97,11 @@ namespace EasyData
             return name;
         }
            
+        /// <summary>Combines a parent and a child ID into a key of the form <c>parent.child</c>.</summary>
+        /// <param name="parent">The parent ID.</param>
+        /// <param name="child">The child ID.</param>
+        /// <returns>The combined key, or one of the IDs if the other is empty.</returns>
+        /// <exception cref="System.ArgumentNullException">Both IDs are empty.</exception>
         public static string ComposeKey(string parent, string child)
         {
             if (string.IsNullOrEmpty(parent) && string.IsNullOrEmpty(child))

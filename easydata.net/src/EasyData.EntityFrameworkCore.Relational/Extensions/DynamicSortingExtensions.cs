@@ -7,6 +7,7 @@ using System.Text;
 
 namespace EasyData.EntityFrameworkCore
 {
+    /// <summary>Extension methods that sort a query by a property given by its name.</summary>
     public static class DynamicSortingExtensions
     {
         //Inspired by https://stackoverflow.com/a/31959568/5274
@@ -28,6 +29,12 @@ namespace EasyData.EntityFrameworkCore
             .Single();
 
 
+        /// <summary>Sorts the query by a property given by its name.</summary>
+        /// <typeparam name="TSource">The type of the query's elements.</typeparam>
+        /// <param name="query">The query.</param>
+        /// <param name="propertyName">The name of the property.</param>
+        /// <param name="isDescending"><c>true</c> to sort in descending order.</param>
+        /// <returns>The sorted query.</returns>
         public static IOrderedQueryable<TSource> OrderBy<TSource>(this IQueryable<TSource> query, string propertyName,
             bool isDescending)
         {
@@ -37,6 +44,12 @@ namespace EasyData.EntityFrameworkCore
                 return BuildQuery(OrderByMethod, query, propertyName);
         }
 
+        /// <summary>Adds a subsequent sorting by a property given by its name.</summary>
+        /// <typeparam name="TSource">The type of the query's elements.</typeparam>
+        /// <param name="query">The query.</param>
+        /// <param name="propertyName">The name of the property.</param>
+        /// <param name="isDescending"><c>true</c> to sort in descending order.</param>
+        /// <returns>The sorted query.</returns>
         public static IOrderedQueryable<TSource> ThenBy<TSource>(this IQueryable<TSource> query, string propertyName,
             bool isDescending)
         {

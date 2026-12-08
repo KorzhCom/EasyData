@@ -24,6 +24,7 @@ namespace EasyData
             SubEntities = CreateEntityStore();
         }
 
+        /// <summary>Gets or sets the model of the root entity.</summary>
         protected MetaData _model { get; set; }
 
         /// <summary>
@@ -37,11 +38,15 @@ namespace EasyData
             SubEntities = CreateEntityStore();
         }
 
+        /// <summary>Creates the store for the sub-entities. Override it to use your own store class.</summary>
+        /// <returns>A new <see cref="MetaEntityStore"/>.</returns>
         protected virtual MetaEntityStore CreateEntityStore()
         { 
             return new MetaEntityStore(this);
         }
 
+        /// <summary>Creates the store for the entity's attributes. Override it to use your own store class.</summary>
+        /// <returns>A new <see cref="MetaEntityAttrStore"/>.</returns>
         protected virtual MetaEntityAttrStore CreateEntityAttrStore()
         {
             return new MetaEntityAttrStore(this);

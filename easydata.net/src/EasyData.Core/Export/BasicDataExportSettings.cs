@@ -67,6 +67,7 @@ namespace EasyData.Export
 
         private Func<EasyDataRow, BeforeRowAddedCallback, CancellationToken, Task> _beforeRowAdded;
 
+        /// <summary>Obsolete. Use <see cref="BeforeRowInsert"/> instead. Setting it also sets <see cref="BeforeRowInsert"/>.</summary>
         public Func<EasyDataRow, BeforeRowAddedCallback, CancellationToken, Task> BeforeRowAdded {
             get => _beforeRowAdded;
             set {
@@ -81,6 +82,7 @@ namespace EasyData.Export
             }
         }
 
+        /// <summary>Gets or sets the callback function that is called for each exported row before its insertion.</summary>
         public Func<EasyDataRow, WriteRowFunc, CancellationToken, Task> BeforeRowInsert { get; set; }
 
         /// <summary>
@@ -103,8 +105,10 @@ namespace EasyData.Export
         /// </summary>
         public bool PreserveFormatting { get; set; } = true;
 
+        /// <summary>Gets or sets the grouping and aggregation used during export.</summary>
         public AggregationSettings Aggregation { get; set; } = new AggregationSettings();
 
+        /// <summary>Gets or sets the maximum number of rows to export. 0 (the default) means no limit.</summary>
         public int RowLimit { get; set; } = 0;
     }
 }

@@ -5,6 +5,10 @@ using System.Linq;
 
 namespace EasyData
 {
+    /// <summary>
+    /// Formats integer and boolean values with a sequence format, <c>S</c> followed by a list of names: <c>{0:SNo|Yes}</c>
+    /// maps 0 and 1 to names, <c>{0:SLow=1|High=5}</c> maps the given values.
+    /// </summary>
     public class SequenceFormatter : IFormatProvider, ICustomFormatter
     {
 
@@ -13,10 +17,16 @@ namespace EasyData
 
         private readonly Dictionary<long, string> _values;
 
+        /// <summary>Initializes a new instance of the <see cref="SequenceFormatter"/> class with the invariant culture.</summary>
+        /// <param name="format">The sequence format, starting with <c>S</c>.</param>
         public SequenceFormatter(string format) : this(format, CultureInfo.InvariantCulture)
         {            
         }
 
+        /// <summary>Initializes a new instance of the <see cref="SequenceFormatter"/> class.</summary>
+        /// <param name="format">The sequence format, starting with <c>S</c>.</param>
+        /// <param name="culture">The culture used for values the sequence does not apply to.</param>
+        /// <exception cref="System.FormatException">The format does not start with <c>S</c>.</exception>
         public SequenceFormatter(string format, CultureInfo culture)
         {
             if (!format.StartsWith("S"))
@@ -49,6 +59,8 @@ namespace EasyData
            
         }
 
+        /// <summary>Returns this object for <see cref="System.ICustomFormatter"/>, otherwise <c>null</c>.</summary>
+        /// <param name="formatType">The requested format type.</param>
         public object GetFormat(Type formatType)
         {
             if (formatType == typeof(ICustomFormatter))
@@ -68,6 +80,14 @@ namespace EasyData
             typeof(ulong),
         };
 
+        /// <summary>
+        /// Formats the value: returns the name the sequence gives it, or the value itself if it has none.
+        /// Other formats and non-integer values are formatted in the usual way.
+        /// </summary>
+        /// <param name="fmt">The format string.</param>
+        /// <param name="arg">The value.</param>
+        /// <param name="formatProvider">The format provider (not used).</param>
+        /// <returns>The formatted value.</returns>
         public string Format(string fmt, object arg, IFormatProvider formatProvider)
         {
             if (arg != null) {

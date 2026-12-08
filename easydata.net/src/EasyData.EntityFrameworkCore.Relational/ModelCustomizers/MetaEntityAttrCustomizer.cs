@@ -8,6 +8,7 @@ namespace EasyData.EntityFrameworkCore
     public class MetaEntityAttrCustomizer : IMetaEntityAttrCustomizer
     {
 
+        /// <summary>Gets the attribute being customized.</summary>
         public MetaEntityAttr Attribute { get; private set; }
 
         /// <summary>
