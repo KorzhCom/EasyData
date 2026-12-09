@@ -4,6 +4,7 @@ using System.Text;
 
 namespace EasyData
 {
+    /// <summary>Extension methods for strings.</summary>
     public static class StringExtensions
     {
         /// <summary>

@@ -9,8 +9,10 @@ using Newtonsoft.Json.Linq;
 
 namespace EasyData
 {
+    /// <summary>Describes an attribute to create with <see cref="MetaData.CreateEntityAttr(MetaEntityAttrDescriptor)"/>.</summary>
     public class MetaEntityAttrDescriptor
     {
+        /// <summary>Initializes a new instance of the <see cref="MetaEntityAttrDescriptor"/> class: a data attribute of unknown type with size 100.</summary>
         public MetaEntityAttrDescriptor()
         {
             Kind = EntityAttrKind.Data;
@@ -18,24 +20,32 @@ namespace EasyData
             Size = 100;
         }
 
+        /// <summary>Gets or sets the ID of the attribute. If empty, it is composed of the parent entity's ID and the expression.</summary>
         public string Id { get; set; }
 
+        /// <summary>Gets or sets the entity the attribute belongs to. Required.</summary>
         public MetaEntity Parent { get; set; }
 
         private string _caption;
+        /// <summary>Gets or sets the caption. If not set, the last part of the expression is used.</summary>
         public string Caption { 
             get => _caption ?? Expression?.GetSecondPart('.');
             set => _caption = value;
         }
 
+        /// <summary>Gets or sets the expression of the attribute (for example, the column name).</summary>
         public string Expression { get; set; }
 
+        /// <summary>Gets or sets the data type.</summary>
         public DataType DataType { get; set; }
 
+        /// <summary>Gets or sets the kind of the attribute.</summary>
         public EntityAttrKind Kind { get; set; }
 
+        /// <summary>Gets or sets the size of the attribute's values.</summary>
         public int Size { get; set; }
 
+        /// <summary>Gets or sets a value indicating whether the attribute is virtual. Changes <see cref="Kind"/>.</summary>
         public bool IsVirtual {
             get {
 
@@ -62,21 +72,32 @@ namespace EasyData
             | CustomInfo 
             | KeepCurrent;
 
+        /// <summary>Read or write the value editors.</summary>
         public const ulong Editors = 4;
 
+        /// <summary>Read or write the entities and their attributes.</summary>
         public const ulong Entities = 8;
 
+        /// <summary>Read or write the description of the model.</summary>
         public const ulong Description = 32;
 
+        /// <summary>Read or write the custom information.</summary>
         public const ulong CustomInfo = 512;
 
+        /// <summary>Keep the current content when reading: loaded items are added to the model instead of replacing it.</summary>
         public const ulong KeepCurrent = 4096;
 
+        /// <summary>Write JSON with indentation.</summary>
         public const ulong HumanReadable = 8192;
 
+        /// <summary>The options used to send the model to the client side: <see cref="Defaults"/> without <see cref="KeepCurrent"/>.</summary>
         public static BitOptions ClientSideContent => Defaults.Without(KeepCurrent);
     }
 
+    /// <summary>
+    /// Represents the data model: the entities, their attributes, value editors and display formats.
+    /// It is serialized to JSON and sent to the client side, where it drives the UI.
+    /// </summary>
     public class MetaData
     {
         /// <summary>
@@ -146,6 +167,7 @@ namespace EasyData
         public string Name { get; set; }
 
 
+        /// <summary>Gets the synchronization context the model was created in. See <see cref="TryRunWithMainSyncContext(Action)"/>.</summary>
         protected internal SynchronizationContext MainSyncContext { get; internal set; } = SynchronizationContext.Current;
 
         /// <summary>
@@ -271,6 +293,10 @@ namespace EasyData
             return attr;
         }
 
+        /// <summary>Checks the descriptor passed to <see cref="CreateEntityAttr(MetaEntityAttrDescriptor)"/>.</summary>
+        /// <param name="desc">The descriptor.</param>
+        /// <exception cref="System.ArgumentNullException"><paramref name="desc"/> is <c>null</c>.</exception>
+        /// <exception cref="System.InvalidOperationException">The descriptor has no parent entity.</exception>
         protected virtual void ValidateEntityAttrDesc(MetaEntityAttrDescriptor desc) {
             if (desc == null)
                 throw new ArgumentNullException(nameof(desc));
@@ -279,21 +305,32 @@ namespace EasyData
                 throw new InvalidOperationException("Parent entity is required");
         }
 
+        /// <summary>Creates an entity object. Override it to use your own entity class.</summary>
+        /// <param name="parent">The parent entity.</param>
+        /// <returns>A new <see cref="MetaEntity"/>.</returns>
         protected virtual MetaEntity CreateEntityCore(MetaEntity parent)
         {
             return new MetaEntity(parent);
         }
 
+        /// <summary>Creates the root entity object. Override it to use your own entity class.</summary>
+        /// <returns>A new <see cref="MetaEntity"/>.</returns>
         protected virtual MetaEntity CreateRootEntityCore()
         {
             return new MetaEntity(this);
         }
 
+        /// <summary>Creates an attribute object. Override it to use your own attribute class.</summary>
+        /// <param name="parent">The entity the attribute belongs to.</param>
+        /// <param name="kind">The kind of the attribute.</param>
+        /// <returns>A new <see cref="MetaEntityAttr"/>.</returns>
         protected virtual MetaEntityAttr CreateEntityAttrCore(MetaEntity parent, EntityAttrKind kind)
         {
             return new MetaEntityAttr(parent, kind);
         }
 
+        /// <summary>Runs the action in <see cref="MainSyncContext"/> if there is one, otherwise right away.</summary>
+        /// <param name="action">The action to run.</param>
         protected internal void TryRunWithMainSyncContext(Action action)
         {
             if (MainSyncContext != null) {
@@ -309,6 +346,7 @@ namespace EasyData
         /// </summary>
         public readonly DisplayFormatStore DisplayFormats = new DisplayFormatStore();
 
+        /// <summary>Adds the predefined display formats for the boolean, numeric and date/time data types.</summary>
         protected virtual void AddDefaultDisplayFormats()
         {
             // Bool
@@ -529,6 +567,7 @@ namespace EasyData
 
         }
 
+        /// <summary>The read/write options used when none are given. <see cref="MetaDataReadWriteOptions.Defaults"/> by default.</summary>
         protected BitOptions DefaultRWOptions = MetaDataReadWriteOptions.Defaults;
 
         #region JSON Serialization
@@ -916,6 +955,10 @@ namespace EasyData
             await WriteEntitiesAsync(writer, rwOptions, ct).ConfigureAwait(false);
         }
 
+        /// <summary>Writes the display formats and (if the options include them) the value editors to JSON.</summary>
+        /// <param name="writer">The JSON writer.</param>
+        /// <param name="rwOptions">The read/write options.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual async Task WriteBasicNodesAsync(JsonWriter writer, BitOptions rwOptions, CancellationToken ct)
         {
             await writer.WritePropertyNameAsync("displayFormats", ct).ConfigureAwait(false);
@@ -928,6 +971,10 @@ namespace EasyData
             }
         }
 
+        /// <summary>Writes the entities to JSON if the options include them.</summary>
+        /// <param name="writer">The JSON writer.</param>
+        /// <param name="rwOptions">The read/write options.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual async Task WriteEntitiesAsync(JsonWriter writer, BitOptions rwOptions, CancellationToken ct)
         {
             if (rwOptions.Contains(MetaDataReadWriteOptions.Entities)) {
@@ -939,6 +986,9 @@ namespace EasyData
             }
         }
 
+        /// <summary>Writes the display formats to JSON.</summary>
+        /// <param name="writer">The JSON writer.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual async Task WriteDisplayFormatsToJsonAsync(JsonWriter writer, CancellationToken ct)
         {
             await writer.WriteStartObjectAsync(ct).ConfigureAwait(false);
@@ -1059,6 +1109,9 @@ namespace EasyData
             }
         }
 
+        /// <summary>Reads the display formats from JSON, replacing the current ones.</summary>
+        /// <param name="reader">The JSON reader.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected async virtual Task ReadDisplayFormatsFromJsonAsync(JsonReader reader, CancellationToken ct)
         {
             DisplayFormats.Clear();

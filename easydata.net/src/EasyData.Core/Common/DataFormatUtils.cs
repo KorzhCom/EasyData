@@ -4,10 +4,14 @@ using System.Text.RegularExpressions;
 
 namespace EasyData
 {
+    /// <summary>Helper methods for display formats (format strings like <c>{0:d}</c>).</summary>
     public static class DataFormatUtils
     {
         private static Regex _formatRegex = new Regex("{0:(.*?)}", RegexOptions.Singleline);
 
+        /// <summary>Extracts the format string from a display format: <c>d</c> from <c>{0:d}</c>.</summary>
+        /// <param name="displayFormat">The display format.</param>
+        /// <returns>The format string, or an empty string if the display format has none.</returns>
         public static string ExtractFormatString(string displayFormat)
         {
             if (_formatRegex.IsMatch(displayFormat))
@@ -16,12 +20,23 @@ namespace EasyData
             return "";
         }
 
+        /// <summary>Checks that the display format has the <c>{0:...}</c> form.</summary>
+        /// <param name="dataFormat">The display format to check. An empty value is allowed.</param>
+        /// <exception cref="InvalidDataFormatException">The display format is not valid.</exception>
         public static void CheckFormat(string dataFormat)
         {
             if (!string.IsNullOrEmpty(dataFormat) && !_formatRegex.IsMatch(dataFormat))
                 throw new InvalidDataFormatException("Invalid display format: " + dataFormat);
         }
 
+        /// <summary>
+        /// Returns a date/time format string for the display format. The standard formats <c>d</c>, <c>D</c>, <c>f</c> and <c>F</c>
+        /// are expanded to the culture's patterns; without a display format, the culture's short pattern for the data type is used.
+        /// </summary>
+        /// <param name="dataType">The data type: date, time or date/time.</param>
+        /// <param name="culture">The culture to take the patterns from.</param>
+        /// <param name="displayFormat">The display format, can be empty.</param>
+        /// <returns>The format string.</returns>
         public static string GetDateFormat(DataType dataType, CultureInfo culture, string displayFormat)
         {
             if (!string.IsNullOrEmpty(displayFormat)) {
@@ -44,6 +59,12 @@ namespace EasyData
             return BuildShortDateTimeFormat(culture, dataType);
         }
 
+        /// <summary>Formats a value for display using the display format, or the culture's defaults if no format is given.</summary>
+        /// <param name="val">The value to format.</param>
+        /// <param name="dataType">The data type of the value.</param>
+        /// <param name="culture">The culture used for formatting.</param>
+        /// <param name="displayFormat">The display format, can be empty.</param>
+        /// <returns>The formatted value, or an empty string for <c>null</c>.</returns>
         public static string GetFormattedValue(object val, DataType dataType, CultureInfo culture, string displayFormat)
         {
             if (val == null) {
@@ -126,12 +147,16 @@ namespace EasyData
         }
     }
 
+    /// <summary>The exception thrown when a display format is not valid.</summary>
     public class InvalidDataFormatException : Exception
     {
+        /// <summary>Initializes a new instance of the <see cref="InvalidDataFormatException"/> class.</summary>
         public InvalidDataFormatException()
         {
         }
 
+        /// <summary>Initializes a new instance of the <see cref="InvalidDataFormatException"/> class with an error message.</summary>
+        /// <param name="message">The error message.</param>
         public InvalidDataFormatException(string message) : base(message)
         {
         }

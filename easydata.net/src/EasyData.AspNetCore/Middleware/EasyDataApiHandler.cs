@@ -15,6 +15,7 @@ using EasyData.Services;
 
 namespace EasyData.AspNetCore
 {
+    /// <summary>Handles the requests of the EasyData API: gets the model, fetches records and datasets, creates, updates and deletes records, and writes the JSON responses. Derive from it to change a response, and pass the derived class to <c>MapEasyData&lt;THandler&gt;</c>.</summary>
     public class EasyDataApiHandler
     {
 
@@ -91,6 +92,10 @@ namespace EasyData.AspNetCore
             await model.WriteToJsonAsync(jsonWriter, MetaDataReadWriteOptions.ClientSideContent, ct);
         }
 
+        /// <summary>Handles the "FetchDataset" request: reads <c>offset</c>, <c>limit</c>, <c>needTotal</c>, <c>lookup</c> and <c>filters</c> from the JSON body and writes the records of the source, sorted by the default sorters.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="ct">The cancellation token.</param>
         public virtual async Task HandleFetchDatasetAsync(string modelId, string sourceId, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -154,6 +159,11 @@ namespace EasyData.AspNetCore
             return result;
         }
 
+        /// <summary>Writes the response of the "FetchDataset" request: <c>meta.totalRecords</c> (if requested) and <c>resultSet</c>.</summary>
+        /// <param name="jsonWriter">The JSON writer.</param>
+        /// <param name="result">The result set.</param>
+        /// <param name="total">The total number of records, or <c>null</c>.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual async Task WriteFetchDatasetResponseAsync(JsonWriter jsonWriter, EasyDataResultSet result, long? total, CancellationToken ct)
         {
             if (total.HasValue) {
@@ -170,6 +180,10 @@ namespace EasyData.AspNetCore
             await jObj.WriteToAsync(jsonWriter, ct);
         }
 
+        /// <summary>Handles the "FetchRecord" request: finds a record by the key values passed in the query string and writes it.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="ct">The cancellation token.</param>
         public virtual async Task HandleFetchRecordAsync(string modelId, string sourceId, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -185,11 +199,18 @@ namespace EasyData.AspNetCore
             }, ct);
         }
 
+        /// <summary>Converts a record to a <see cref="JObject"/> for the response. Only the top level of the object is serialized; reference loops are ignored.</summary>
+        /// <param name="entity">The record.</param>
+        /// <returns>The JSON object.</returns>
         protected virtual JObject ToJObject(object entity)
         {
             return JObject.FromObject(entity, _jsonSerializer);
         }
 
+        /// <summary>Writes the response of the "FetchRecord" request: the record in the <c>record</c> property.</summary>
+        /// <param name="jsonWriter">The JSON writer.</param>
+        /// <param name="entity">The record.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual async Task WriteFetchRecordResponseAsync(JsonWriter jsonWriter, object entity, CancellationToken ct)
         {
             var jObj = ToJObject(entity);
@@ -197,6 +218,10 @@ namespace EasyData.AspNetCore
             await jObj.WriteToAsync(jsonWriter, ct);
         }
 
+        /// <summary>Handles the "CreateRecord" request: creates a record from the property values in the JSON body and writes it.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="ct">The cancellation token.</param>
         public virtual async Task HandleCreateRecordAsync(string modelId, string sourceId, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -211,6 +236,10 @@ namespace EasyData.AspNetCore
             }
         }
 
+        /// <summary>Writes the response of the "CreateRecord" request: the new record in the <c>record</c> property.</summary>
+        /// <param name="jsonWriter">The JSON writer.</param>
+        /// <param name="entity">The created record.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual async Task WriteCreateRecordResponseAsync(JsonWriter jsonWriter, object entity, CancellationToken ct)
         {
             var jObj = ToJObject(entity);
@@ -218,6 +247,10 @@ namespace EasyData.AspNetCore
             await jObj.WriteToAsync(jsonWriter, ct);
         }
 
+        /// <summary>Handles the "UpdateRecord" request: updates the record with the key values and property values in the JSON body and writes it.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="ct">The cancellation token.</param>
         public virtual async Task HandleUpdateRecordAsync(string modelId, string sourceId, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -232,6 +265,10 @@ namespace EasyData.AspNetCore
             }
         }
 
+        /// <summary>Writes the response of the "UpdateRecord" request: the updated record in the <c>record</c> property.</summary>
+        /// <param name="jsonWriter">The JSON writer.</param>
+        /// <param name="entity">The updated record.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual async Task WriteUpdateRecordResponseAsync(JsonWriter jsonWriter, object entity, CancellationToken ct)
         {
             ct.ThrowIfCancellationRequested();
@@ -241,6 +278,10 @@ namespace EasyData.AspNetCore
             await jObj.WriteToAsync(jsonWriter, ct);
         }
 
+        /// <summary>Handles the "DeleteRecord" request: deletes the record with the key values in the JSON body.</summary>
+        /// <param name="modelId">The model ID.</param>
+        /// <param name="sourceId">The source (entity) ID.</param>
+        /// <param name="ct">The cancellation token.</param>
         public virtual async Task HandleDeleteRecordAsync(string modelId, string sourceId, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
@@ -255,6 +296,9 @@ namespace EasyData.AspNetCore
             }          
         }
 
+        /// <summary>Writes the response of the "DeleteRecord" request. The base method writes nothing besides the result.</summary>
+        /// <param name="jsonWriter">The JSON writer.</param>
+        /// <param name="ct">The cancellation token.</param>
         protected virtual Task WriteDeleteRecordResponseAsync(JsonWriter jsonWriter, CancellationToken ct)
         {
             return Task.CompletedTask;
