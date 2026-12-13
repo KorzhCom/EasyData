@@ -3,6 +3,17 @@ import { i18n, utils as coreUtils } from '@easydata/core';
 import { domel } from '../utils/dom_elem_builder';
 import {DateLike, Calendar, CalendarOptions, dateLikeToDate } from './calendar';
 
+// maxDate includes its whole day: a typed date with a time on that day is within the bound
+function endOfDay(date: Date | null): Date | null {
+    if (!date) {
+        return null;
+    }
+
+    const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    result.setHours(23, 59, 59, 999);
+    return result;
+}
+
 
 export class DefaultCalendar extends Calendar {
     protected daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -97,7 +108,7 @@ export class DefaultCalendar extends Calendar {
                     const newDate = coreUtils.strToDateTime(this.manualInputElem.value, format);
     
                     const minDate = dateLikeToDate(this.options.minDate);
-                    const maxDate = dateLikeToDate(this.options.maxDate);
+                    const maxDate = endOfDay(dateLikeToDate(this.options.maxDate));
                     // a missing bound is null, and "date > null" is true for any date after 1970
                     if ((minDate && newDate < minDate) || (maxDate && newDate > maxDate)) {
                         throw new Error()
@@ -248,8 +259,8 @@ export class DefaultCalendar extends Calendar {
     protected rerenderMonth() {
         if (this.calendarBody == null) return;
         const minDate = dateLikeToDate(this.options.minDate);
-        const maxDate = dateLikeToDate(this.options.maxDate);
-        
+        const maxDate = endOfDay(dateLikeToDate(this.options.maxDate));
+
         //header text
         this.updateDisplayedDateValue();
 
