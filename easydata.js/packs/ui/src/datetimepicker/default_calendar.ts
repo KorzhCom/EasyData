@@ -98,7 +98,8 @@ export class DefaultCalendar extends Calendar {
     
                     const minDate = dateLikeToDate(this.options.minDate);
                     const maxDate = dateLikeToDate(this.options.maxDate);
-                    if (newDate < minDate || newDate > maxDate) { 
+                    // a missing bound is null, and "date > null" is true for any date after 1970
+                    if ((minDate && newDate < minDate) || (maxDate && newDate > maxDate)) {
                         throw new Error()
                     }
 
