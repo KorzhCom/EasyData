@@ -2,7 +2,7 @@
 @{
     // A local build of easydata.js (copied here by the EasyData repo's bundle build) wins over the CDN.
     var localEasyData = System.IO.File.Exists(System.IO.Path.Combine(HostEnv.WebRootPath, "lib", "easydata", "easydata.js"));
-    var easyDataBase = localEasyData ? Url.Content("~/lib/easydata/") : "https://cdn.korzh.com/ed/1.7.0/";
+    var easyDataBase = localEasyData ? Url.Content("~/lib/easydata/") : "https://cdn.korzh.com/ed/1.7.1/";
     var min = localEasyData ? "" : ".min";
 }
 <!DOCTYPE html>
