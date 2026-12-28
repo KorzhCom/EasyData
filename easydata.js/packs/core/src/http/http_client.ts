@@ -10,6 +10,8 @@ export class HttpResponseError extends Error {
         super(message);
         Object.setPrototypeOf(this, HttpResponseError.prototype);
         this.status = status;
+        // The ES5 bundle calls Error as a function, which does not set the message on this object
+        this.message = message === undefined ? '' : String(message);
     }
 }
 

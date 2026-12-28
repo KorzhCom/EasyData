@@ -124,6 +124,11 @@ export class EntityDataView {
                     const dataFilter = this.context.createFilter();
                     this.filterWidget = new TextFilterWidget(filterWidgetSlot, this.grid, dataFilter);    
                 }
+            })
+            .catch(error => {
+                if (!this.isDestroyed) {
+                    this.processError(error);
+                }
             });
     }
 
@@ -263,7 +268,8 @@ export class EntityDataView {
     private processError(error) {
         this.dlg.open({
             title: 'Ooops, something went wrong',
-            body: error.message,
+            // an element, because a string would be rendered as HTML
+            body: domel('div').text(error.message).toDOM(),
             closable: true,
             cancelable: false
         });
