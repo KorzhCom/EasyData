@@ -238,6 +238,34 @@ describe('EntityDataView', () => {
         expect(mockContext.fetchDataset).toHaveBeenCalled();
     });
 
+    it('should not add a grid when it is destroyed before the data arrives', async () => {
+        view = new EntityDataView(mockSlot, mockContext, '/basePath', {});
+        view.destroy();
+        await flushPromises();
+
+        expect(mockSlot.querySelector('#Grid')).toBeNull();
+    });
+
+    it('should not fetch the data again after it is destroyed', async () => {
+        view = new EntityDataView(mockSlot, mockContext, '/basePath', {});
+        await flushPromises();
+        view.destroy();
+
+        await (view as any).refreshData();
+
+        expect((mockContext.fetchDataset as Mock).mock.calls.length).toBe(1);
+    });
+
+    it('should not refresh the grid when the fetched data is outdated', async () => {
+        view = new EntityDataView(mockSlot, mockContext, '/basePath', { showFilterBox: false });
+        await flushPromises();
+        setReturnValue(mockContext.fetchDataset as Mock, Promise.resolve(null));
+
+        await (view as any).refreshData();
+
+        expect(mockGrid.refresh).not.toHaveBeenCalled();
+    });
+
     it('should create filter if showFilterBox=true', async () => {
         // Replace setTimeout to wait for async operations
         useFakeTimers();

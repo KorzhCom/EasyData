@@ -3,6 +3,7 @@ import { expect } from "@olton/latte"
 import { MetaData } from '@easydata/core';
 import { DataContext } from '../src/main/data_context';
 import { EasyDataViewDispatcher } from '../src/views/easy_data_view_dispatcher';
+import { EntityDataView } from '../src/views/entity_data_view';
 import { restoreAllMocks, spyOn, stubSetLocation } from './helpers/mocks';
 import { thrownMessage } from './helpers/errors';
 
@@ -276,6 +277,21 @@ describe('EasyDataViewDispatcher', () => {
         const onSetLocation = (dispatcher as any).onSetLocation;
         expect(window.removeEventListener).toHaveBeenCalledWith(['ed_set_location', onSetLocation]);
         expect(window.removeEventListener).toHaveBeenCalledWith(['popstate', onSetLocation]);
+    });
+
+    it('should destroy the entity view when another view replaces it and on detach', async () => {
+        const destroySpy = spyOn(EntityDataView.prototype, 'destroy');
+        const dispatcher = new EasyDataViewDispatcher({
+            container: '#testContainer'
+        });
+        await dispatcher.run();
+        expect(destroySpy.mock.calls.length).toBe(0);
+
+        (dispatcher as any).setActiveView();
+        expect(destroySpy.mock.calls.length).toBe(1);
+
+        dispatcher.detach();
+        expect(destroySpy.mock.calls.length).toBe(2);
     });
 
     it('should clear container and data on view change', async () => {

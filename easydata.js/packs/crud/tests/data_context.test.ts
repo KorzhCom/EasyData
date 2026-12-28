@@ -206,6 +206,33 @@ describe('DataContext', () => {
             });
     });
 
+    it('should ignore a dataset that arrives after a newer one was requested', async () => {
+        const createTable = (columnIds: string[], row: any[]) => {
+            const table = new EasyDataTable();
+            columnIds.forEach(id => table.columns.add({ id: id, label: id, type: DataType.String }));
+            table.addRow(row);
+            return table;
+        };
+
+        const resolvers: ((result: any) => void)[] = [];
+        const dataLoader = dataContext.getDataLoader() as EasyDataServerLoader;
+        (dataLoader as any).loadChunk = () => new Promise(resolve => resolvers.push(resolve));
+
+        const outdated = dataContext.fetchDataset();
+        const latest = dataContext.fetchDataset();
+
+        resolvers[0]({ table: createTable(['Order.Id', 'Order.City'], ['1', 'Kyiv']), total: 830 });
+        expect(await outdated).toBeNull();
+
+        resolvers[1]({ table: createTable(['Category.Id'], ['7']), total: 1 });
+        const data = await latest;
+
+        expect(data.columns.count).toBe(1);
+        expect(data.columns.get(0).id).toBe('Category.Id');
+        expect(data.getTotal()).toBe(1);
+        expect(data.getCachedCount()).toBe(1);
+    });
+
     it('should get record', () => {
         // Load metadata and set active entity
         return dataContext.loadMetaData()

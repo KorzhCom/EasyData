@@ -28,6 +28,8 @@ export class EntityDataView {
 
     private filterWidget : TextFilterWidget;
 
+    private isDestroyed = false;
+
     private defaultValidators: Validator[] = [ new RequiredValidator(), new TypeValidator()];
 
     constructor (
@@ -61,6 +63,13 @@ export class EntityDataView {
         this.renderGrid();
     }
 
+    /**
+     * Tells the view that it is no longer shown: the data that arrives after that is ignored.
+     */
+    public destroy() {
+        this.isDestroyed = true;
+    }
+
     private syncGridColumnHandler(column: GridColumn) {
         if (column.dataColumn) {
             const attr = this.context.getMetaData().getAttributeById(column.dataColumn.id);
@@ -73,6 +82,10 @@ export class EntityDataView {
     private renderGrid() {
         this.context.fetchDataset()
             .then(result => {
+                if (!result || this.isDestroyed) {
+                    return;
+                }
+
                 const gridSlot = document.createElement('div');
                 this.slot.appendChild(gridSlot);
                 gridSlot.id = 'Grid';
@@ -257,8 +270,16 @@ export class EntityDataView {
     }
 
     private refreshData(): Promise<void> {
+        if (this.isDestroyed) {
+            return Promise.resolve();
+        }
+
         return this.context.fetchDataset()
-            .then(() => {
+            .then(result => {
+                if (!result || this.isDestroyed) {
+                    return;
+                }
+
                 let processed = false;
                 if (this.filterWidget) {                   
                     processed = this.filterWidget.applyFilter(false);
