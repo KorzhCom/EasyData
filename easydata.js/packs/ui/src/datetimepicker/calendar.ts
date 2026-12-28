@@ -71,7 +71,11 @@ export function dateLikeToDate(input: DateLike): Date | null {
             result = new Date();
             result.setHours(0, 0, 0, 0);
         } else {
-            result = new Date(input);
+            // "new Date('2026-12-31')" is UTC midnight, which is Dec 30 west of UTC
+            const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input);
+            result = match
+                ? new Date(parseInt(match[1]), parseInt(match[2]) - 1, parseInt(match[3]))
+                : new Date(input);
             result.setHours(0, 0, 0, 0);
         }
     } 

@@ -2,6 +2,7 @@
 
 namespace EasyData
 {
+    /// <summary>The exception thrown on errors in the model (<see cref="MetaData"/>).</summary>
     public class MetaDataException: Exception
     {
         /// <summary>

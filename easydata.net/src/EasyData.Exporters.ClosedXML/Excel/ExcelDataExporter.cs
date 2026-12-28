@@ -276,6 +276,14 @@ namespace EasyData.Export
             }
         }
 
+        /// <summary>
+        /// Writes a value to a cell according to its Excel data type. Text is prefixed with an apostrophe when
+        /// <see cref="IDataExportSettings.PreserveFormatting"/> is on and the column does not allow auto formatting.
+        /// </summary>
+        /// <param name="cell">The cell.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="xlDataType">The Excel data type of the value.</param>
+        /// <param name="column">The column of the cell.</param>
         protected virtual void WriteCellValue(IXLCell cell, object value, XLDataType xlDataType, EasyDataCol column)
         {
             if (!(value is DBNull)) {

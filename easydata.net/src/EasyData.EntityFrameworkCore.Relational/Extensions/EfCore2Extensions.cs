@@ -48,11 +48,17 @@ namespace EasyData.EntityFrameworkCore
             return model.Relational().DefaultSchema;
         }
 
+        /// <summary>Gets the default value of the column for the specified IProperty.</summary>
+        /// <param name="property">The property.</param>
+        /// <returns>The default value.</returns>
         public static object GetDefaultValue(this IProperty property)
         {
             return property.Relational().DefaultValue;
         }
 
+        /// <summary>Gets a value indicating whether the property is a shadow property (one that has no CLR property).</summary>
+        /// <param name="property">The property.</param>
+        /// <returns><c>true</c> for a shadow property.</returns>
         public static bool IsShadowProperty(this IProperty property)
         {
             return property.IsShadowProperty;

@@ -39,6 +39,7 @@ namespace EasyData.Services
         public int Depth { get; set; } = 0;
     }
 
+    /// <summary>Extension methods that apply a full-text search to a query.</summary>
     public static class LinqExtensions
     {
         /// <summary>

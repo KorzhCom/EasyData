@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EasyData.EntityFrameworkCore
 {
+    /// <summary>Extension methods that load <see cref="MetaData"/> from an EF Core <c>DbContext</c>.</summary>
     public static class MetaDataEfCoreExtensions
     {
 

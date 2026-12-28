@@ -288,17 +288,31 @@ namespace EasyData.Export
             }
         }
 
+        /// <summary>Converts a formatted value before it is written to a cell. The base method returns it as it is.</summary>
+        /// <param name="value">The formatted value.</param>
+        /// <param name="column">The column of the cell.</param>
+        /// <returns>The text to write.</returns>
         protected virtual string MapCellValue(string value, EasyDataCol column)
         {
             return value;
         }
 
+        /// <summary>Formats a cell with <see cref="FormatCell(Cell, EasyDataCol, bool)"/> and adds the value to it.</summary>
+        /// <param name="cell">The cell.</param>
+        /// <param name="value">The text to write.</param>
+        /// <param name="column">The column of the cell.</param>
+        /// <param name="isExtra"><c>true</c> for group footer and total rows.</param>
+        /// <returns>The paragraph added to the cell.</returns>
         protected virtual Paragraph DrawCell(Cell cell, string value, EasyDataCol column, bool isExtra)
         {
             FormatCell(cell, column, isExtra);
             return cell.AddParagraph(value);
         }
 
+        /// <summary>Sets the background, alignment and font of a cell. Group footer and total rows are bold.</summary>
+        /// <param name="cell">The cell.</param>
+        /// <param name="column">The column of the cell.</param>
+        /// <param name="isExtra"><c>true</c> for group footer and total rows.</param>
         protected virtual void FormatCell(Cell cell, EasyDataCol column, bool isExtra)
         {
             cell.Shading.Color = Color.FromRgb(255, 255, 255);
@@ -356,6 +370,8 @@ namespace EasyData.Export
             return result;
         }
 
+        /// <summary>Converts a column alignment to a paragraph alignment. Left by default.</summary>
+        /// <param name="alignment">The column alignment.</param>
         protected static ParagraphAlignment MapAlignment(ColumnAlignment alignment) 
         {
             switch (alignment) {

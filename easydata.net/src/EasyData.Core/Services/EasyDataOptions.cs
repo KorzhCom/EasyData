@@ -3,12 +3,18 @@ using System.Collections.Generic;
 
 namespace EasyData.Services
 {
+    /// <summary>A function that creates an <see cref="EasyDataManager"/>.</summary>
+    /// <param name="services">The service provider.</param>
+    /// <param name="options">The EasyData options.</param>
     public delegate EasyDataManager EasyDataManagerResolver(IServiceProvider services, EasyDataOptions options);
 
+    /// <summary>The options of the EasyData API: its endpoint, the manager, filters and the model tuner.</summary>
     public class EasyDataOptions
     {
+        /// <summary>Gets or sets the endpoint of the EasyData API. <c>/api/easydata</c> by default.</summary>
         public string Endpoint { get; set; } = "/api/easydata";
 
+        /// <summary>Gets the function that creates the manager. Set it with <see cref="UseManager(EasyDataManagerResolver)"/>.</summary>
         public EasyDataManagerResolver ManagerResolver { get; private set; }
 
         /// <summary>

@@ -91,6 +91,9 @@ namespace EasyData
 
         internal string _lookupEntityId = null;
         private MetaEntity _lookupEntity = null;
+        /// <summary>
+        /// Gets or sets the entity the values of this lookup attribute are taken from.
+        /// </summary>
         public MetaEntity LookupEntity
         {
             get {
@@ -140,6 +143,9 @@ namespace EasyData
 
         internal string _dataAttrId = null;
         private MetaEntityAttr _dataAttr = null;
+        /// <summary>
+        /// Gets or sets the data attribute that holds the actual value of this lookup attribute (for example, the foreign key column).
+        /// </summary>
         public MetaEntityAttr DataAttr
         {
             get {
@@ -260,6 +266,12 @@ namespace EasyData
             }
         }
 
+        /// <summary>
+        /// Returns the value editor for this attribute: <see cref="DefaultEditor"/> if it is set, otherwise
+        /// a default editor for the data type (a date/time editor, a list of boolean values or a text editor).
+        /// </summary>
+        /// <param name="type">The data type to get the editor for. If <c>null</c>, the attribute's <see cref="DataType"/> is used.</param>
+        /// <returns>A <see cref="ValueEditor"/> object.</returns>
         public virtual ValueEditor GetValueEditor(DataType? type = null)
         {
             ValueEditor result = DefaultEditor;
@@ -294,6 +306,7 @@ namespace EasyData
         /// <value>The model.</value>
         public virtual MetaData Model => Entity?.Model;
 
+        /// <summary>Gets the kind of the attribute: data, virtual or lookup.</summary>
         public EntityAttrKind Kind { get; internal set; }
 
 
@@ -391,17 +404,24 @@ namespace EasyData
         public object DefaultValue { get; set; }
 
 
+        /// <summary>Initializes a new instance of the <see cref="MetaEntityAttr"/> class with no parent entity.</summary>
         protected internal MetaEntityAttr() : this(null, false)
         {
         }
 
 
+        /// <summary>Initializes a new instance of the <see cref="MetaEntityAttr"/> class.</summary>
+        /// <param name="parentEntity">The entity the attribute belongs to.</param>
+        /// <param name="isVirtual">If <c>true</c>, a virtual attribute is created, otherwise a data attribute.</param>
         protected internal MetaEntityAttr(MetaEntity parentEntity, bool isVirtual = false) : this(parentEntity,
             isVirtual ? EntityAttrKind.Virtual : EntityAttrKind.Data)
         {
 
         }
 
+        /// <summary>Initializes a new instance of the <see cref="MetaEntityAttr"/> class.</summary>
+        /// <param name="parentEntity">The entity the attribute belongs to.</param>
+        /// <param name="kind">The kind of the attribute.</param>
         protected internal MetaEntityAttr(MetaEntity parentEntity, EntityAttrKind kind)
         {
             Entity = parentEntity;
@@ -839,6 +859,10 @@ namespace EasyData
             }
         }
 
+        /// <summary>Writes all attributes of the list to JSON as an array (asynchronous way).</summary>
+        /// <param name="writer">The JSON writer.</param>
+        /// <param name="options">The read/write options.</param>
+        /// <param name="ct">The cancellation token.</param>
         public async Task WriteToJsonAsync(JsonWriter writer, BitOptions options, CancellationToken ct = default)
         {
             await writer.WriteStartArrayAsync(ct).ConfigureAwait(false);
@@ -849,6 +873,9 @@ namespace EasyData
         }
 
 
+        /// <summary>Reads the attributes from a JSON array and adds them to the list (asynchronous way).</summary>
+        /// <param name="reader">The JSON reader, positioned at the start of the array.</param>
+        /// <param name="ct">The cancellation token.</param>
         public async Task ReadFromJsonAsync(JsonReader reader, CancellationToken ct = default)
         {
             if (reader.TokenType != JsonToken.StartArray) {

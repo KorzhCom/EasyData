@@ -6,6 +6,7 @@ using System.Text;
 
 namespace EasyData.EntityFrameworkCore
 {
+    /// <summary>Extension methods for <see cref="Type"/>.</summary>
     public static class TypeExtensions
     {
         /// <summary>
@@ -196,6 +197,9 @@ namespace EasyData.EntityFrameworkCore
                 typeof(uint), typeof(float)
             };
 
+        /// <summary>Determines whether the type (or the underlying type of a nullable one) is a numeric type.</summary>
+        /// <param name="type">The type.</param>
+        /// <returns><c>true</c> for a numeric type.</returns>
         public static bool IsNumeric(this Type type)
         {
             return NumericTypes.Contains(Nullable.GetUnderlyingType(type) ?? type);

@@ -18,11 +18,15 @@ namespace EasyData.EntityFrameworkCore
     {
         private IDictionary<Type, int> _dbSetTypes = new Dictionary<Type, int>();
 
+        /// <summary>The entities created so far, by EF entity type.</summary>
         protected readonly Dictionary<IEntityType, MetaEntity> EntityTypeEntities 
                                             = new Dictionary<IEntityType, MetaEntity>();
 
+        /// <summary>The loader options.</summary>
         protected readonly DbContextMetaDataLoaderOptions Options;
+        /// <summary>The DbContext the metadata are taken from.</summary>
         protected readonly DbContext DbContext;
+        /// <summary>The metadata being filled.</summary>
         protected readonly MetaData Model;
 
         /// <summary>
@@ -513,6 +517,9 @@ namespace EasyData.EntityFrameworkCore
             }
         }
 
+        /// <summary>Gets the default CLR value of a type: a new instance for a value type, <c>null</c> otherwise.</summary>
+        /// <param name="type">The type.</param>
+        /// <returns>The default value.</returns>
         public static object GetClrDefaultValue(Type type)
         {
             if (type.IsValueType) {

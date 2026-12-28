@@ -8,8 +8,16 @@ using EasyData.Aggregation;
 
 namespace EasyData.Export
 {
+    /// <summary>The function that writes a row during export.</summary>
+    /// <param name="row">The row.</param>
+    /// <param name="extraData">The extra data of the row, used in group footer templates.</param>
+    /// <param name="ct">The cancellation token.</param>
     public delegate Task WriteRowFunc(EasyDataRow row, Dictionary<string, object> extraData, CancellationToken ct);
 
+    /// <summary>Obsolete. The callback passed to <see cref="IDataExportSettings.BeforeRowAdded"/>.</summary>
+    /// <param name="row">The row.</param>
+    /// <param name="extraData">The extra data of the row.</param>
+    /// <param name="ct">The cancellation token.</param>
     public delegate Task BeforeRowAddedCallback(EasyDataRow row, Dictionary<string, object> extraData, CancellationToken ct);
 
     /// <summary>
@@ -40,6 +48,7 @@ namespace EasyData.Export
         /// </summary>
         Func<EasyDataRow, bool> RowFilter { get; set; }
 
+        /// <summary>Obsolete. Use <see cref="BeforeRowInsert"/> instead.</summary>
         [Obsolete("Use BeforeRowInsert instead")]
         Func<EasyDataRow, BeforeRowAddedCallback, CancellationToken, Task> BeforeRowAdded { get; set; }
 
@@ -69,8 +78,10 @@ namespace EasyData.Export
         /// </summary>
         bool PreserveFormatting { get; set; }
 
+        /// <summary>Gets or sets the grouping and aggregation used during export.</summary>
         AggregationSettings Aggregation { get; set; }
 
+        /// <summary>Gets or sets the maximum number of rows to export. 0 means no limit.</summary>
         int RowLimit { get; set; }
     }
 }

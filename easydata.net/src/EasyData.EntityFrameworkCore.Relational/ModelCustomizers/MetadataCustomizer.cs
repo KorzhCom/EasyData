@@ -11,6 +11,8 @@ namespace EasyData.EntityFrameworkCore
         private readonly MetaData _metadata;
         private readonly EntityClrTypeCache _entityCache;
 
+        /// <summary>Initializes a new instance of the <see cref="MetadataCustomizer"/> class.</summary>
+        /// <param name="metadata">The metadata to customize.</param>
         public MetadataCustomizer(MetaData metadata)
         { 
             _metadata = metadata;

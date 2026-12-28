@@ -11,16 +11,25 @@ using EasyData.Services;
 namespace EasyData.AspNetCore
 {
 
+    /// <summary>The names of the EasyData API actions.</summary>
     public static class DataAction 
     {
+        /// <summary>Gets the model: <c>GET models/{modelId}</c>.</summary>
         public const string GetModel = "GetModel";
+        /// <summary>Fetches one record: <c>GET models/{modelId}/sources/{sourceId}/fetch</c>.</summary>
         public const string FetchRecord = "FetchRecord";
+        /// <summary>Fetches records: <c>POST models/{modelId}/sources/{sourceId}/fetch</c>.</summary>
         public const string FetchDataset = "FetchDataset";
+        /// <summary>Creates a record: <c>POST models/{modelId}/sources/{sourceId}/create</c>.</summary>
         public const string CreateRecord = "CreateRecord";
+        /// <summary>Updates a record: <c>POST models/{modelId}/sources/{sourceId}/update</c>.</summary>
         public const string UpdateRecord = "UpdateRecord";
+        /// <summary>Deletes a record: <c>POST models/{modelId}/sources/{sourceId}/delete</c>.</summary>
         public const string DeleteRecord = "DeleteRecord";
     }
 
+    /// <summary>The middleware that routes the EasyData API requests to the API handler. Requests outside the endpoint, or that match no action, go to the next middleware.</summary>
+    /// <typeparam name="THandler">The API handler.</typeparam>
     public class EasyDataMiddleware<THandler> where THandler: EasyDataApiHandler
     {
         private readonly RequestDelegate _next;
@@ -50,12 +59,17 @@ namespace EasyData.AspNetCore
                 new Endpoint(DataAction.DeleteRecord, @"^/models/([^/]+?)/sources/([^/]+?)/delete$", "POST")
             };
 
+        /// <summary>Initializes a new instance of the <see cref="EasyDataMiddleware{THandler}"/> class.</summary>
+        /// <param name="next">The next middleware.</param>
+        /// <param name="options">The EasyData options.</param>
         public EasyDataMiddleware(RequestDelegate next, EasyDataOptions options)
         {
             _next = next;
             _options = options;
         }
 
+        /// <summary>Processes a request. If it matches an EasyData action, creates the manager and the handler and calls the handler's method; exceptions go to <see cref="EasyDataApiHandler.HandleExceptionAsync"/>.</summary>
+        /// <param name="context">The HTTP context.</param>
         public async Task InvokeAsync(HttpContext context)
         {
             var path = context.Request.Path;

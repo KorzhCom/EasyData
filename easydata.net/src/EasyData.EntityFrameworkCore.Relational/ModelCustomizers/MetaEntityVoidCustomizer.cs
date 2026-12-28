@@ -12,6 +12,7 @@ namespace EasyData.EntityFrameworkCore
     /// </summary>
     public class MetaEntityVoidCustomizer<TEntity> : IMetaEntityCustomizer<TEntity> where TEntity : class
     {
+        /// <summary>Gets the metadata customizer that created this one.</summary>
         protected MetadataCustomizer ModelBuilder { get; private set; }
 
         /// <summary>
@@ -64,6 +65,9 @@ namespace EasyData.EntityFrameworkCore
 
         private IMetaEntityAttrCustomizer _emptyAttrBuilder;
 
+        /// <summary>Returns an attribute customizer that changes nothing.</summary>
+        /// <param name="propertySelector">Selects the property. Not used.</param>
+        /// <returns>The attribute customizer.</returns>
         public IMetaEntityAttrCustomizer Attribute(Expression<Func<TEntity, object>> propertySelector)
         {
             if (_emptyAttrBuilder == null) { 

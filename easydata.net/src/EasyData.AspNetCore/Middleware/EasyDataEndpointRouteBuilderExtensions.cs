@@ -9,8 +9,16 @@ using EasyData.Services;
 
 namespace Microsoft.AspNetCore.Builder
 {
+    /// <summary>Extension methods that map the EasyData API endpoints.</summary>
     public static class EasyDataEndpointRouteBuilderExtensions
     {
+        /// <summary>Maps the EasyData API at the endpoint set in the options (<c>/api/easydata</c> by default).</summary>
+        /// <param name="builder">The endpoint route builder.</param>
+        /// <param name="optionsTuner">Sets up the <see cref="EasyDataOptions"/>.</param>
+        /// <returns>The endpoint convention builder.</returns>
+        /// <example><code>app.MapEasyData(options => {
+        /// options.UseDbContext&lt;AppDbContext&gt;();
+        /// });</code></example>
         public static IEndpointConventionBuilder MapEasyData(
             this IEndpointRouteBuilder builder, 
             Action<EasyDataOptions> optionsTuner = null)
@@ -19,6 +27,11 @@ namespace Microsoft.AspNetCore.Builder
         }
 
 
+        /// <summary>Maps the EasyData API with a custom API handler. Requests under the endpoint that the handler does not process get 404.</summary>
+        /// <typeparam name="THandler">The API handler: <see cref="EasyDataApiHandler"/> or a class derived from it.</typeparam>
+        /// <param name="builder">The endpoint route builder.</param>
+        /// <param name="optionsTuner">Sets up the <see cref="EasyDataOptions"/>.</param>
+        /// <returns>The endpoint convention builder.</returns>
         public static IEndpointConventionBuilder MapEasyData<THandler>(
             this IEndpointRouteBuilder builder, 
             Action<EasyDataOptions> optionsTuner = null) where THandler : EasyDataApiHandler
