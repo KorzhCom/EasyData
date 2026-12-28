@@ -10,6 +10,7 @@ export class EasyDataViewDispatcher {
     private context: DataContext;
     private basePath: string;
     private container: HTMLElement;
+    private entityView: EntityDataView | null = null;
 
     private options: EasyDataViewDispatcherOptions = {
         container: '#EasyDataContainer',
@@ -109,8 +110,9 @@ export class EasyDataViewDispatcher {
         const sourceId = this.getActiveSourceId();
         if (sourceId) {
             this.context.setActiveSource(sourceId);
-            window['EDView'] = new EntityDataView(this.container, this.context,
+            this.entityView = new EntityDataView(this.container, this.context,
                 this.basePath, this.options);
+            window['EDView'] = this.entityView;
         }
         else {
             const rootViewOptions: RootDataViewOptions = {};
@@ -121,7 +123,15 @@ export class EasyDataViewDispatcher {
         }
     }
 
+    private destroyEntityView() {
+        if (this.entityView) {
+            this.entityView.destroy();
+            this.entityView = null;
+        }
+    }
+
     private clear() {
+        this.destroyEntityView();
         this.container.innerHTML = '';
         this.context.getData().clear();
     }
@@ -138,5 +148,6 @@ export class EasyDataViewDispatcher {
     detach() {
         window.removeEventListener('ed_set_location', this.onSetLocation);
         window.removeEventListener('popstate', this.onSetLocation);
+        this.destroyEntityView();
     }
 }

@@ -45,6 +45,9 @@ export class DataContext {
 
     private options: EasyDataContextOptions;
 
+    /** The number of the latest `fetchDataset` call. */
+    private lastFetchId = 0;
+
     constructor(options?: EasyDataContextOptions) {
         this.options = options || {};
 
@@ -118,10 +121,20 @@ export class DataContext {
         return this.http;
     }
 
-    public fetchDataset() {
+    /**
+     * Loads the first chunk of the active entity's records into the context's data table.
+     * @returns the data table, or `null` if another `fetchDataset` call was made before
+     * the data arrived. The outdated data is dropped in that case.
+     */
+    public fetchDataset(): Promise<EasyDataTable | null> {
+        const fetchId = ++this.lastFetchId;
         this.data.clear();
         return this.dataLoader.loadChunk({offset: 0, limit: this.data.chunkSize, needTotal: true})
-            .then(result => {                
+            .then(result => {
+                if (fetchId !== this.lastFetchId) {
+                    return null;
+                }
+
                 for(const col of result.table.columns.getItems()) {
                     this.data.columns.add(col);
                 }
