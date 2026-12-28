@@ -246,6 +246,30 @@ describe('EntityDataView', () => {
         expect(mockSlot.querySelector('#Grid')).toBeNull();
     });
 
+    it('should show an error when the first load fails', async () => {
+        setReturnValue(mockContext.fetchDataset as Mock, Promise.reject(new Error('No <b>connection</b>')));
+
+        view = new EntityDataView(mockSlot, mockContext, '/basePath', {});
+        await flushPromises();
+
+        expect((mockDialogService.open as Mock).mock.calls.length).toBe(1);
+        // The message is shown as plain text, not as HTML
+        const body = (mockDialogService.open as Mock).mock.calls[0][0].body as HTMLElement;
+        expect(body.textContent).toBe('No <b>connection</b>');
+        expect(body.children.length).toBe(0);
+        expect(mockSlot.querySelector('#Grid')).toBeNull();
+    });
+
+    it('should not show a load error after it is destroyed', async () => {
+        setReturnValue(mockContext.fetchDataset as Mock, Promise.reject(new Error('No connection')));
+
+        view = new EntityDataView(mockSlot, mockContext, '/basePath', {});
+        view.destroy();
+        await flushPromises();
+
+        expect((mockDialogService.open as Mock).mock.calls.length).toBe(0);
+    });
+
     it('should not fetch the data again after it is destroyed', async () => {
         view = new EntityDataView(mockSlot, mockContext, '/basePath', {});
         await flushPromises();
@@ -393,7 +417,7 @@ describe('EntityDataView', () => {
         const openArgs = (mockDialogService.open as Mock).mock.calls[0][0];
         expect(openArgs).toBeType('object');
         expect(openArgs.title).toBe('Ooops, something went wrong');
-        expect(openArgs.body).toBe('Test error');
+        expect(openArgs.body.textContent).toBe('Test error');
     });
 
     it('should correctly manage cell renderer', async () => {
