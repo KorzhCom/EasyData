@@ -327,8 +327,8 @@ A skin is one more stylesheet, loaded after `easydata.css`, and an attribute on 
 ```html
 <html data-ed-skin="slate-teal">
 <head>
-    <link rel="stylesheet" href="https://cdn.korzh.com/ed/1.7.1/easydata.min.css" />
-    <link rel="stylesheet" href="https://cdn.korzh.com/ed/1.7.1/skins/easydata.skin.slate-teal.min.css" />
+    <link rel="stylesheet" href="https://cdn.korzh.com/ed/1.7.2/easydata.min.css" />
+    <link rel="stylesheet" href="https://cdn.korzh.com/ed/1.7.2/skins/easydata.skin.slate-teal.min.css" />
 ```
 
 The Compact density - smaller rows, controls and padding - is a second attribute and works with every skin and with the default look:
@@ -345,7 +345,7 @@ To switch at run time, call `applySkin`. It loads the new skin's stylesheet befo
 easydata.ui.applySkin({
     skin: 'espresso',                 // null for the default look; leave out to keep the current skin
     density: 'compact',               // or 'comfortable'; leave out to keep the current one
-    baseUrl: 'https://cdn.korzh.com/ed/1.7.1/skins/'
+    baseUrl: 'https://cdn.korzh.com/ed/1.7.2/skins/'
 });
 
 easydata.ui.getSkin();                // { skin: 'espresso', density: 'compact' }

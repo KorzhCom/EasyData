@@ -18,17 +18,47 @@ on:
       - .github/workflows/js-build.yml
       - easydata.js/**
   
+  # No path filter here: a required check that never starts stays pending and blocks the pull request.
+  # The "changes" job decides whether there is anything to build.
   pull_request:
     branches: 
       - master
       - dev
-    paths: 
-      - .github/workflows/js-build.yml
-      - easydata.js/** 
 
 jobs:
+  changes:
+    name: Detect changes (JS)
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.detect.outputs.build }}
+
+    steps:
+    - uses: actions/checkout@v4
+      if: github.event_name == 'pull_request'
+      with:
+        fetch-depth: 2
+
+    # This job runs for every event: if it were skipped, GitHub would skip the release jobs too.
+    # A pull request is checked out as its merge commit, so HEAD^1 is the target branch.
+    - name: Look for changes to build
+      id: detect
+      shell: bash
+      run: |
+        build=true
+        if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          echo "$files"
+          if ! grep -qE '^(easydata\.js/|\.github/workflows/js-build\.yml$)' <<< "$files"; then
+            build=false
+          fi
+        fi
+        echo "build=$build" >> "$GITHUB_OUTPUT"
+
+  # The branch rule counts a skipped job as passed, so skip only when "changes" said there is nothing to build.
   build_and_test:
-    name: Build & Test
+    name: Build & Test (JS)
+    needs: [ changes ]
+    if: ${{ !cancelled() && needs.changes.outputs.build != 'false' }}
     runs-on: windows-latest
 
     defaults: 
